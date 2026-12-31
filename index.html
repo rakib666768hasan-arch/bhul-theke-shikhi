@@ -617,6 +617,40 @@ textarea.w-answer:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 
 .outline-box li{padding:4px 0}
 .rate-row{display:flex;gap:10px;flex-wrap:wrap}
 .rate-row .btn[aria-pressed="true"]{outline:3px solid var(--amber);outline-offset:2px}
+.submit-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.result-box{margin-top:18px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:18px;padding:20px 22px}
+.result-box.mid{border-color:var(--amber);background:var(--amber-soft)}
+.result-box.weak{border-color:var(--red);background:var(--red-soft)}
+.result-box h3{margin:0}
+.score-big{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:clamp(2rem,5vw,2.7rem);
+  font-weight:800;line-height:1.15;color:var(--ink)}
+.score-big small{font-size:1.05rem;font-weight:700;color:var(--muted)}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.breakdown .bd{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.breakdown .bd b{display:block;font-size:.92rem}
+.breakdown .bd .bd-marks{font-weight:800;font-size:1.08rem}
+.breakdown .bar{height:7px;margin-top:7px}
+.breakdown .bd-why{font-size:.86rem;color:var(--muted);margin-top:7px;line-height:1.5}
+.breakdown .bd-lost{font-size:.86rem;font-weight:800;color:var(--red)}
+.breakdown .bd-lost.none{color:var(--ok)}
+.point-list{list-style:none;margin:10px 0;padding:0}
+.point-list li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.point-list li:last-child{border-bottom:0}
+.point-list .p-ico{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:.85rem;background:var(--surface);border:1.5px solid var(--line)}
+.point-list li.ok .p-ico{color:var(--ok);border-color:var(--ok)}
+.point-list li.part .p-ico{color:#b45309;border-color:var(--amber)}
+html[data-theme="dark"] .point-list li.part .p-ico{color:var(--amber)}
+.point-list li.miss .p-ico{color:var(--red);border-color:var(--red)}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.feedback-grid ul{margin:6px 0;padding-left:20px}
+.feedback-grid li{padding:2px 0}
+.perf-strip{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.perf-strip .perf-num{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.5rem;font-weight:800;line-height:1.15}
+.perf-strip .perf-label{font-size:.84rem;color:var(--muted);font-weight:700}
+@media (max-width:820px){.breakdown{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.breakdown{grid-template-columns:1fr}.feedback-grid{grid-template-columns:1fr}.result-box{padding:17px 16px}
+  .submit-row .btn{flex:1}}
 @media (max-width:640px){
   .written-banner{padding:25px 21px}
   textarea.w-answer{min-height:240px;padding:14px 15px}
@@ -902,7 +936,7 @@ bn:{
   faq2_q:"লগইন না করলে কি প্র্যাকটিস করা যাবে?", faq2_a:"হ্যাঁ, অতিথি হিসেবেই সব ফ্রি সুবিধা পাবেন।",
   faq3_q:"৩ ও ৭ দিনের রিভিশন কীভাবে কাজ করে?", faq3_a:"ভুল প্রশ্ন ৩ ও ৭ দিন পর রিভিশনে আসে। ঠিক করলেই ধাপ শেষ।",
   faq4_q:"প্রশ্নগুলো কোথা থেকে এসেছে?", faq4_a:"সব প্রশ্ন মূল — পরীক্ষার ধাঁচে এই সাইটের জন্য লেখা, ব্যাখ্যাসহ।",
-  faq5_q:"লিখিত প্র্যাকটিস কীভাবে করব?", faq5_a:"লিখিত বিভাগে প্রশ্ন বেছে টাইমার চালিয়ে লিখুন। পরে আউটলাইন মিলিয়ে নিজেকে রেটিং দিন — দুর্বল হলে ৩ ও ৭ দিন পর আবার আসবে।",
+  faq5_q:"লিখিত প্র্যাকটিস কীভাবে করব?", faq5_a:"লিখিত বিভাগে প্রশ্ন বেছে টাইমার চালিয়ে লিখুন। তারপর ‘খাতা জমা দিয়ে নম্বর দেখুন’ চাপুন — পয়েন্ট, কাঠামো ও ভাষা মিলিয়ে আনুমানিক নম্বর পাবেন, কোন অংশে কেন কেটেছে ও ভুলগুলো ঠিক কোথায়, তাসহ। দুর্বল হলে ৩ ও ৭ দিন পর আবার আসবে।",
   footer_explore:"ঘুরে দেখুন", footer_features:"সুবিধাসমূহ", footer_about:"ভুল থেকে শিখি সম্পর্কে",
   footer_about_p:"BCS ও সরকারি চাকরির প্রার্থীদের জন্য।",
   accuracy_short:"সঠিকের হার",
@@ -943,8 +977,66 @@ bn:{
   w_rated_good:"দারুণ! এই প্রশ্নটি সম্পন্ন।",
   w_download:"উত্তর ডাউনলোড (.txt)", w_clear:"খসড়া মুছুন", w_clear_confirm:"মুছতে আবার চাপ দিন",
   w_next:"পরের লিখিত প্রশ্ন", w_no_results:"কোনো লিখিত প্রশ্ন পাওয়া যায়নি।",
+  w_submit:"খাতা জমা দিয়ে আনুমানিক নম্বর দেখুন", w_resubmit:"আবার মূল্যায়ন করুন",
+  w_submit_note:"পয়েন্ট, শব্দসংখ্যা, কাঠামো ও ভাষা মিলিয়ে আনুমানিক নম্বর — পরীক্ষকের নম্বর নয়।",
+  w_empty_warn:"আগে উত্তর লিখুন, তারপর খাতা জমা দিন।",
+  w_result_title:"আপনার আনুমানিক রেজাল্ট", w_estimated:"আনুমানিক নম্বর", w_score_of:"{score} / {total} নম্বর", w_percent:"{n}%",
+  w_grade_excellent:"অসাধারণ", w_grade_verygood:"খুব ভালো", w_grade_good:"ভালো",
+  w_grade_fair:"মোটামুটি", w_grade_weak:"দুর্বল", w_grade_poor:"অনেক অনুশীলন দরকার",
+  w_comp_content:"বিষয়বস্তু (পয়েন্ট)", w_comp_length:"দৈর্ঘ্য", w_comp_structure:"কাঠামো", w_comp_language:"ভাষা ও উপস্থাপনা",
+  w_points_title:"পয়েন্ট অনুযায়ী খাতা দেখা", w_point_covered:"আছে", w_point_partial:"আংশিক", w_point_missed:"নেই",
+  w_strengths:"যা ভালো হয়েছে", w_improve:"যা ঠিক করতে হবে",
+  w_result_note:"এটি আনুমানিক নম্বর, পরীক্ষকের দেওয়া নম্বর নয়। উপরে দেখুন কোন অংশে কেন নম্বর পেয়েছেন ও কেন কেটেছে।",
+  w_stale:"উত্তর বদলেছেন — নতুন নম্বরের জন্য আবার মূল্যায়ন করুন।",
+  w_evaluated_on:"মূল্যায়ন", w_attempts:"{n} বার জমা", w_best:"সেরা: {score}/{total}",
+  w_score_badge:"আনুমানিক {score}/{total} · {pct}%",
+  w_perf_title:"লিখিত পারফরম্যান্স", w_perf_none:"এখনো কোনো খাতা মূল্যায়ন হয়নি। উত্তর লিখে ‘খাতা জমা দিয়ে নম্বর দেখুন’ চাপুন।",
+  w_perf_evaluated:"মূল্যায়ন হয়েছে", w_perf_avg:"গড় আনুমানিক নম্বর", w_perf_total:"মোট প্রাপ্ত", w_perf_best:"সেরা ফল", w_perf_weak:"দুর্বল (৫০%-এর নিচে)",
+  wf_content_good:"মূল পয়েন্টগুলো ভালোভাবে এসেছে।", wf_length_good:"শব্দসংখ্যা ঠিক আছে।",
+  wf_structure_good:"কাঠামো পরিষ্কার — ভূমিকা, মূল অংশ, উপসংহার আছে।", wf_language_good:"ভাষা পরিষ্কার ও পড়তে সহজ।",
+  wf_started_good:"লেখা শুরু করেছেন — এবার পয়েন্ট ধরে সাজান।",
+  wf_missed_points:"{n}টি পয়েন্ট বাদ বা আংশিক আছে — আউটলাইন দেখে যোগ করুন।",
+  wf_length_short:"উত্তর ছোট হয়েছে — আরও ব্যাখ্যা ও উদাহরণ দিন।", wf_length_long:"উত্তর বেশি লম্বা — অপ্রয়োজনীয় অংশ কমান।",
+  wf_paras_few:"অনুচ্ছেদ ভাগ করুন — একটানা লেখায় নম্বর কমে।", wf_conclusion_missing:"শেষে স্পষ্ট উপসংহার দিন।",
+  wf_sent_long:"বাক্য বেশি লম্বা — ছোট ছোট বাক্যে লিখুন।", wf_repeat:"একই শব্দ বারবার এসেছে — ভিন্ন শব্দ ব্যবহার করুন।",
+  wf_language_weak:"বানান, যতিচিহ্ন ও বাক্যগঠন যাচাই করুন।",
+  wf_letter_format:"চিঠির ফরম্যাট ঠিক করুন — ঠিকানা, তারিখ, বিষয়, সম্বোধন, সমাপ্তি।",
+  wf_math_answer:"শেষ উত্তরটি স্পষ্ট করে লিখুন ও প্রতিটি ধাপ দেখান।",
+  w_lost:"{n} নম্বর কেটেছে", w_full_marks:"পুরো নম্বর পেয়েছেন",
+  w_why_content:"{covered}/{total} পয়েন্ট আছে, {partial} আংশিক, {missed} নেই।",
+  w_why_length:"{words} / ~{target} শব্দ ({ratio}%)।",
+  w_why_structure:"{paras}/{expected} অনুচ্ছেদ · ভূমিকা {intro} · উপসংহার {conclusion}।",
+  w_why_paras:"{paras}/{expected} অনুচ্ছেদ।",
+  w_why_letter:"চিঠির ফরম্যাট {n}% ঠিক আছে।",
+  w_why_math:"{lines} লাইনে ধাপ · শেষ উত্তর {answer}।",
+  w_why_language:"{sentences} বাক্য, গড়ে {avg} শব্দ · শব্দভান্ডার {unique}%।",
+  w_verdict_content:"মূলত পয়েন্ট বাদ পড়ায় নম্বর কমেছে।",
+  w_verdict_length:"পয়েন্ট ভালো, কিন্তু উত্তর ছোট/বড় হওয়ায় নম্বর কমেছে।",
+  w_verdict_structure:"মূলত কাঠামোর কারণে নম্বর কমেছে।",
+  w_verdict_language:"মূলত ভাষা ও উপস্থাপনার কারণে নম্বর কমেছে।",
+  w_verdict_balanced:"সব অংশেই মোটামুটি ভারসাম্য আছে।",
+  w_mistakes_where:"ভুলগুলো কোথায় — কেন নম্বর কেটেছে",
+  w_mistakes_none:"বড় কোনো ভুল পাওয়া যায়নি।",
+  w_lost_approx:"~{n} নম্বর কেটেছে",
+  wm_point_missed:"এই পয়েন্টটি উত্তরে নেই: ‘{point}’",
+  wm_point_partial:"এই পয়েন্টটি আংশিক এসেছে, পুরোপুরি ব্যাখ্যা হয়নি: ‘{point}’",
+  wm_length_short:"উত্তর ছোট: {words} শব্দ লিখেছেন, দরকার ছিল ~{target} শব্দ।",
+  wm_length_long:"উত্তর বেশি লম্বা: {words} শব্দ, দরকার ছিল ~{target} শব্দ।",
+  wm_paras_few:"অনুচ্ছেদ মাত্র {paras}টি, দরকার ছিল {expected}টি — লেখা একটানা হয়ে গেছে।",
+  wm_no_conclusion:"শেষে উপসংহার নেই। শেষ বাক্য: ‘{excerpt}’",
+  wm_no_intro:"ভূমিকা দুর্বল — শুরুতেই বিষয়টি পরিষ্কার করা হয়নি।",
+  wm_letter_format:"চিঠিতে বাদ আছে: {items}।",
+  wm_fmt_date:"তারিখ", wm_fmt_subject:"বিষয়", wm_fmt_salutation:"সম্বোধন",
+  wm_fmt_closing:"সমাপ্তি/বিনীত", wm_fmt_address:"ঠিকানা/প্রাপক",
+  wm_math_answer:"শেষ উত্তর ঠিকমতো আসেনি — হওয়ার কথা ছিল {expected}।",
+  wm_math_steps:"সমাধানের ধাপ কম দেখানো হয়েছে — প্রতিটি ধাপ লিখুন।",
+  wm_long_sentence:"এই বাক্যটি {words} শব্দের, বেশি লম্বা: ‘{excerpt}…’",
+  wm_repeat_word:"‘{word}’ শব্দটি {n} বার এসেছে — একই শব্দের পুনরাবৃত্তিতে নম্বর কমে।",
+  wm_duplicate:"একই শব্দ পরপর দুবার: ‘{excerpt}’",
+  wm_no_punct:"যতিচিহ্ন (। . ,) প্রায় নেই — বাক্য কোথায় শেষ বোঝা যায় না।",
+  wm_capital:"{n}টি বাক্য ছোট হাতের অক্ষরে শুরু: ‘{excerpt}…’",
   dash_written_t:"এবার লিখিত পরীক্ষার পালা",
-  dash_written_d:"রচনা, বিশ্লেষণ, চিঠি, অনুবাদ, গণিত — টাইমার, আউটলাইন ও রিভিশনসহ।",
+  dash_written_d:"রচনা, বিশ্লেষণ, চিঠি, অনুবাদ, গণিত — টাইমার, নম্বরসহ রেজাল্ট ও রিভিশন।",
   dash_written_btn:"লিখিত প্র্যাকটিস",
   wtype_essay:"রচনা / প্রবন্ধ", wtype_analytical:"বিশ্লেষণধর্মী", wtype_shortnote:"টীকা / সংক্ষিপ্ত",
   wtype_letter:"চিঠি / দরখাস্ত", wtype_translation:"অনুবাদ", wtype_comprehension:"অনুধাবন",
@@ -1159,7 +1251,7 @@ en:{
   faq2_q:"Can I practise without logging in?", faq2_a:"Absolutely. Every free feature works as a guest. Logging in simply keeps your progress saved separately in your account.",
   faq3_q:"How does day-3 & day-7 revision work?", faq3_a:"When you miss a question it enters your mistake notebook and returns to the revision queue exactly 3 days and 7 days later. Answer it correctly to complete that stage — that is how the lesson sticks for good.",
   faq4_q:"Where do the questions come from?", faq4_a:"Every question is original — written for this website in the style of BCS, bank and government-job exams, each with its own explanation. Nothing is copied from paid guidebooks or another site's bank, and verified questions are being added step by step.",
-  faq5_q:"How does written practice work?", faq5_a:"Open the Written section, pick a question, start the timer and write. Then compare with the outline, tick the self-check list and rate yourself — weak answers return after 3 and 7 days, just like MCQ mistakes.",
+  faq5_q:"How does written practice work?", faq5_a:"Open the Written section, pick a question, start the timer and write. Then press ‘Submit answer & see marks’ to get an estimated score with point-by-point feedback showing where marks were gained and lost and exactly where each mistake is for content, length, structure and language. Weak answers return after 3 and 7 days, just like MCQ mistakes.",
   footer_explore:"Explore", footer_features:"Features", footer_about:"About Bhul Theke Shikhi",
   footer_about_p:"Built for BCS and government-job aspirants in Bangladesh — where every mistake is the start of learning.",
   accuracy_short:"accuracy",
@@ -1200,8 +1292,66 @@ en:{
   w_rated_good:"Well done! This question is completed.",
   w_download:"Download answer (.txt)", w_clear:"Clear draft", w_clear_confirm:"Press again to clear",
   w_next:"Next written question", w_no_results:"No written questions found. Try another filter or word.",
+  w_submit:"Submit & see estimated marks", w_resubmit:"Evaluate again",
+  w_submit_note:"Estimated marks for points covered, length, structure and language — not an examiner\u2019s mark.",
+  w_empty_warn:"Write your answer first, then submit it.",
+  w_result_title:"Your estimated result", w_estimated:"Estimated score", w_score_of:"{score} / {total} marks", w_percent:"{n}%",
+  w_grade_excellent:"Excellent", w_grade_verygood:"Very good", w_grade_good:"Good",
+  w_grade_fair:"Fair", w_grade_weak:"Weak", w_grade_poor:"Needs much more practice",
+  w_comp_content:"Content (points)", w_comp_length:"Length", w_comp_structure:"Structure", w_comp_language:"Language & presentation",
+  w_points_title:"Point-by-point marking", w_point_covered:"Covered", w_point_partial:"Partial", w_point_missed:"Missing",
+  w_strengths:"What went well", w_improve:"What to fix",
+  w_result_note:"This is an estimated score, not an examiner\u2019s mark. The breakdown above shows exactly where marks were gained and lost, and why.",
+  w_stale:"You changed the answer — evaluate again for fresh marks.",
+  w_evaluated_on:"Evaluated", w_attempts:"{n} submission(s)", w_best:"Best: {score}/{total}",
+  w_score_badge:"Est. {score}/{total} · {pct}%",
+  w_perf_title:"Written performance", w_perf_none:"No answer evaluated yet. Write an answer and press ‘Submit answer & see marks’.",
+  w_perf_evaluated:"Evaluated", w_perf_avg:"Average estimated score", w_perf_total:"Total scored", w_perf_best:"Best result", w_perf_weak:"Weak (below 50%)",
+  wf_content_good:"The main points are covered well.", wf_length_good:"The length is about right.",
+  wf_structure_good:"Clear structure — introduction, body and conclusion.", wf_language_good:"Clear, easy-to-read language.",
+  wf_started_good:"You have started — now organise around the points.",
+  wf_missed_points:"{n} point(s) are missing or partial — check the outline and add them.",
+  wf_length_short:"The answer is too short — add explanation and examples.", wf_length_long:"The answer is too long — cut unnecessary parts.",
+  wf_paras_few:"Break the answer into paragraphs — one long block loses marks.", wf_conclusion_missing:"End with a clear conclusion.",
+  wf_sent_long:"Sentences are too long — write shorter sentences.", wf_repeat:"The same words repeat often — vary your vocabulary.",
+  wf_language_weak:"Check spelling, punctuation and sentence structure.",
+  wf_letter_format:"Fix the letter format — address, date, subject, salutation, closing.",
+  wf_math_answer:"State the final answer clearly and show every step.",
+  w_lost:"{n} mark(s) lost", w_full_marks:"Full marks here",
+  w_why_content:"{covered}/{total} points covered, {partial} partial, {missed} missing.",
+  w_why_length:"{words} / ~{target} words ({ratio}%).",
+  w_why_structure:"{paras}/{expected} paragraphs · introduction {intro} · conclusion {conclusion}.",
+  w_why_paras:"{paras}/{expected} paragraph(s).",
+  w_why_letter:"Letter format {n}% correct.",
+  w_why_math:"{lines} step line(s) · final answer {answer}.",
+  w_why_language:"{sentences} sentences, avg {avg} words · vocabulary {unique}%.",
+  w_verdict_content:"Marks were lost mainly for missing points.",
+  w_verdict_length:"Points are good, but the answer length cost marks.",
+  w_verdict_structure:"Marks were lost mainly on structure.",
+  w_verdict_language:"Marks were lost mainly on language and presentation.",
+  w_verdict_balanced:"Fairly balanced across all parts.",
+  w_mistakes_where:"Where the mistakes are — and why marks were lost",
+  w_mistakes_none:"No major mistakes found.",
+  w_lost_approx:"~{n} mark(s) lost",
+  wm_point_missed:"This point is missing from your answer: ‘{point}’",
+  wm_point_partial:"This point is only partly covered, not fully explained: ‘{point}’",
+  wm_length_short:"Answer too short: you wrote {words} words, about {target} were needed.",
+  wm_length_long:"Answer too long: {words} words, about {target} were needed.",
+  wm_paras_few:"Only {paras} paragraph(s), {expected} were needed — the writing runs in one block.",
+  wm_no_conclusion:"No conclusion at the end. Last sentence: ‘{excerpt}’",
+  wm_no_intro:"Weak introduction — the topic is not made clear at the start.",
+  wm_letter_format:"Missing in the letter: {items}.",
+  wm_fmt_date:"date", wm_fmt_subject:"subject", wm_fmt_salutation:"salutation",
+  wm_fmt_closing:"closing", wm_fmt_address:"address/recipient",
+  wm_math_answer:"The final answer is not right — it should be {expected}.",
+  wm_math_steps:"Too few solution steps shown — write every step.",
+  wm_long_sentence:"This sentence is {words} words long, too long: ‘{excerpt}…’",
+  wm_repeat_word:"The word ‘{word}’ appears {n} times — repetition loses marks.",
+  wm_duplicate:"Same word twice in a row: ‘{excerpt}’",
+  wm_no_punct:"Almost no punctuation (। . ,) — sentence endings are unclear.",
+  wm_capital:"{n} sentence(s) start with a small letter: ‘{excerpt}…’",
   dash_written_t:"Now for the written exam",
-  dash_written_d:"Essays, analysis, letters, translation and written maths — with a timer, answer outlines, self-check and 3/7-day revision.",
+  dash_written_d:"Essays, analysis, letters, translation and written maths — with a timer, marked results with point-by-point feedback, and 3/7-day revision.",
   dash_written_btn:"Written Practice",
   wtype_essay:"Essay", wtype_analytical:"Analytical", wtype_shortnote:"Short note",
   wtype_letter:"Letter / Application", wtype_translation:"Translation", wtype_comprehension:"Comprehension",
@@ -1882,6 +2032,8 @@ var DAILY_QUOTES = [
  {bn:"ধারাবাহিকতাই প্রস্তুতির আসল শক্তি — আজও এক ধাপ এগিয়ে যান।",en:"Consistency is the real strength of preparation — take one more step today."}
 ];
 var UPDATES = [
+ {date:"2026-12-31", bn:"লিখিত খাতা জমা দিলে এখন আনুমানিক নম্বর পাবেন — কোন অংশে কেন কেটেছে ও ভুলগুলো ঠিক কোথায়, তাসহ।",
+  en:"Written answers can now be submitted for an estimated score (not an examiner's mark): a rubric-based result with your score out of the total, percentage, grade, a breakdown for content/length/structure/language, point-by-point coverage and what to fix. Scores are saved on each question and summarised in your written performance."},
  {date:"2026-12-31", bn:"লিখিত প্রশ্ন যুক্ত হয়েছে — BCS, ব্যাংক, সরকারি ও শিক্ষক নিয়োগ।",
   en:"Written practice is here: 32 original written questions for BCS, bank, other government jobs and teacher recruitment — essays, analysis, short notes, letters, translation, comprehension, focus writing, précis and written maths, each with suggested marks/time/words, a writing timer, an answer outline, self-check and 3/7-day revision for weak answers."},
  {date:"2026-12-31", bn:"নতুন ড্যাশবোর্ড ও ‘আজকের অনুপ্রেরণা’ যুক্ত হয়েছে।",
@@ -1977,12 +2129,12 @@ W("w-bcs-6","bcs","ict","analytical",15,20,300,
  "Artificial Intelligence (AI): analyse the opportunities and risks for Bangladesh.",
  "AI-এর ব্যবহার: শিক্ষা, স্বাস্থ্য, কৃষি, সেবা | উৎপাদনশীলতা ও নতুন পেশা | ঝুঁকি: চাকরি হারানো, ভুয়া তথ্য, গোপনীয়তা | দক্ষ জনশক্তি ও নীতি দরকার | মানবকেন্দ্রিক ব্যবহারই লক্ষ্য",
  "Uses of AI: education, health, agriculture, services | Productivity and new professions | Risks: job loss, misinformation, privacy | Need for skilled people and policy | Human-centred use as the goal"),
-W("w-bcs-7","bcs","math","math",10,12,120,
+W("w-bcs-7","bcs","math","math",10,12,60,
  "দুটি সংখ্যার যোগফল ৫০ এবং গুণফল ৬০০। সংখ্যা দুটি নির্ণয় করুন এবং তাদের বর্গের যোগফল বের করুন।",
  "The sum of two numbers is 50 and their product is 600. Find the numbers and the sum of their squares.",
  "ধরি সংখ্যা দুটি x ও y; x+y=50, xy=600 | y=50−x বসিয়ে x(50−x)=600 | x²−50x+600=0 → (x−20)(x−30)=0 | সংখ্যা দুটি ২০ ও ৩০ | বর্গের যোগফল = 400+900 = 1300",
  "Let the numbers be x and y; x+y=50, xy=600 | Put y=50−x: x(50−x)=600 | x²−50x+600=0 → (x−20)(x−30)=0 | The numbers are 20 and 30 | Sum of squares = 400+900 = 1300"),
-W("w-bcs-8","bcs","english","translation",15,20,150,
+W("w-bcs-8","bcs","english","translation",15,20,50,
  "বাংলায় অনুবাদ করুন: ‘Education is not only the means of earning a living; it is also the light that removes the darkness of ignorance. A nation that neglects education cannot expect to progress in science, economy or culture.’",
  "Translate into Bangla: ‘Education is not only the means of earning a living; it is also the light that removes the darkness of ignorance. A nation that neglects education cannot expect to progress in science, economy or culture.’",
  "প্রথম বাক্য: শিক্ষা শুধু জীবিকা অর্জনের মাধ্যম নয় | ‘light that removes darkness’ = অজ্ঞতার অন্ধকার দূর করা আলো | দ্বিতীয় বাক্যে শর্তের ভাব ঠিক রাখুন | science, economy, culture = বিজ্ঞান, অর্থনীতি, সংস্কৃতি | স্বাভাবিক বাংলা বাক্যগঠন ব্যবহার করুন",
@@ -1998,22 +2150,22 @@ W("w-bank-2","bank","bangla","focus",20,25,300,
  "Write a focus writing on ‘Default Loans in the Banking Sector: Causes and Remedies’.",
  "খেলাপি ঋণ কী ও কেন উদ্বেগের | কারণ: দুর্বল যাচাই, রাজনৈতিক চাপ, ইচ্ছাকৃত খেলাপ | প্রভাব: ব্যাংকের তারল্য ও আমানতকারীর আস্থা | প্রতিকার: কঠোর তদারকি, আইনি ব্যবস্থা, স্বচ্ছতা | সৎ ঋণগ্রহীতার সুরক্ষা",
  "What default loans are and why they worry us | Causes: weak appraisal, political pressure, wilful default | Impact: bank liquidity and depositor confidence | Remedies: strict supervision, legal action, transparency | Protecting honest borrowers"),
-W("w-bank-3","bank","english","letter",15,20,200,
+W("w-bank-3","bank","english","letter",15,20,160,
  "Write a letter in English to the manager of a bank requesting an SME loan for your small business. Mention the amount, purpose and repayment plan.",
  "Write a letter in English to the manager of a bank requesting an SME loan for your small business. Mention the amount, purpose and repayment plan.",
  "নিজের ঠিকানা, তারিখ, ব্যাংকের ঠিকানা | Subject: Application for SME loan | ব্যবসার পরিচয় ও ঋণের পরিমাণ | ঋণের উদ্দেশ্য ও জামানত/কাগজপত্র | পরিশোধের পরিকল্পনা ও ভদ্র সমাপ্তি",
  "Your address, date, bank address | Subject: Application for SME loan | Your business and the loan amount | Purpose of the loan and documents/collateral | Repayment plan and a polite closing"),
-W("w-bank-4","bank","english","comprehension",15,20,200,
+W("w-bank-4","bank","english","comprehension",15,20,100,
  "Read the passage and answer in English: ‘Mobile banking has changed the way people in Bangladesh send and receive money. A farmer in a remote village can now receive payment within minutes, without travelling to a town. However, fraud and lack of digital literacy remain serious problems.’ Questions: (a) How has mobile banking helped villagers? (b) What problems remain? (c) Suggest two solutions.",
  "Read the passage and answer in English: ‘Mobile banking has changed the way people in Bangladesh send and receive money. A farmer in a remote village can now receive payment within minutes, without travelling to a town. However, fraud and lack of digital literacy remain serious problems.’ Questions: (a) How has mobile banking helped villagers? (b) What problems remain? (c) Suggest two solutions.",
  "(a) দ্রুত টাকা পাওয়া, শহরে যাওয়ার ঝামেলা নেই | (b) প্রতারণা ও ডিজিটাল জ্ঞানের অভাব | (c) সচেতনতামূলক প্রচার | (c) সহজ নিরাপত্তা ব্যবস্থা ও এজেন্ট প্রশিক্ষণ | নিজের ভাষায় সংক্ষেপে লিখুন",
  "(a) Fast payment without travelling to town | (b) Fraud and lack of digital literacy | (c) Awareness campaigns | (c) Simple security and agent training | Write briefly in your own words"),
-W("w-bank-5","bank","math","math",10,12,100,
+W("w-bank-5","bank","math","math",10,12,50,
  "বার্ষিক ১০% চক্রবৃদ্ধি মুনাফায় ৫০,০০০ টাকার ২ বছরের সবৃদ্ধি মূলধন ও মুনাফা নির্ণয় করুন।",
  "Find the amount and the compound interest on Tk 50,000 for 2 years at 10% per annum.",
  "সূত্র: A = P(1+r)ⁿ | A = 50000 × (1.10)² | = 50000 × 1.21 = 60,500 টাকা | মুনাফা = 60,500 − 50,000 = 10,500 টাকা | উত্তর এককসহ লিখুন",
  "Formula: A = P(1+r)ⁿ | A = 50000 × (1.10)² | = 50000 × 1.21 = Tk 60,500 | Interest = 60,500 − 50,000 = Tk 10,500 | Write the answer with units"),
-W("w-bank-6","bank","bangla","translation",10,15,120,
+W("w-bank-6","bank","bangla","translation",10,15,45,
  "বাংলায় অনুবাদ করুন: ‘A bank is not merely a place to keep money. It collects the savings of the people and lends them to those who can use them productively. In this way, a bank helps trade, industry and agriculture to grow.’",
  "Translate into Bangla: ‘A bank is not merely a place to keep money. It collects the savings of the people and lends them to those who can use them productively. In this way, a bank helps trade, industry and agriculture to grow.’",
  "‘not merely’ = শুধু … নয় | savings = সঞ্চয়, lends = ঋণ দেয় | productively = উৎপাদনশীল কাজে | trade, industry, agriculture = ব্যবসা-বাণিজ্য, শিল্প, কৃষি | ভাব ঠিক রেখে স্বাভাবিক বাংলা",
@@ -2029,12 +2181,12 @@ W("w-bank-8","bank","bd","analytical",15,20,300,
  "বৈদেশিক মুদ্রার বড় উৎস | পরিবারের জীবনমান ও শিক্ষা-স্বাস্থ্য | আমদানি ব্যয় মেটাতে সাহায্য | ঝুঁকি: বিদেশি শ্রমবাজারের ওপর নির্ভরতা | বৈধ চ্যানেলে পাঠাতে উৎসাহ ও দক্ষ শ্রমিক তৈরি",
  "A major source of foreign currency | Family living standards, education and health | Helps pay the import bill | Risk: dependence on foreign labour markets | Encourage legal channels and skilled workers"),
 /* ---- Other government jobs ---- */
-W("w-govt-1","govt","bangla","letter",15,20,220,
+W("w-govt-1","govt","bangla","letter",15,20,160,
  "আপনার এলাকার ভাঙা রাস্তা মেরামতের জন্য উপজেলা নির্বাহী অফিসারের কাছে একটি আবেদনপত্র লিখুন।",
  "Write an application to the Upazila Nirbahi Officer for repairing the broken road in your area.",
  "তারিখ ও প্রাপকের পদবি-ঠিকানা | বিষয়: রাস্তা মেরামতের আবেদন | রাস্তার অবস্থা ও মানুষের ভোগান্তি | স্কুল, হাসপাতাল ও বাজারে যাতায়াতের সমস্যা | দ্রুত ব্যবস্থার অনুরোধ ও স্বাক্ষর",
  "Date and the officer’s designation/address | Subject: Application for road repair | Condition of the road and public suffering | Problems reaching school, hospital and market | Request for quick action and signature"),
-W("w-govt-2","govt","english","letter",15,20,200,
+W("w-govt-2","govt","english","letter",15,20,160,
  "Write an application in English to the head of an office for the post of Office Assistant, mentioning your education and computer skills.",
  "Write an application in English to the head of an office for the post of Office Assistant, mentioning your education and computer skills.",
  "ঠিকানা, তারিখ, প্রাপক | Subject: Application for the post of Office Assistant | শিক্ষাগত যোগ্যতা | কম্পিউটার ও টাইপিং দক্ষতা | সাক্ষাৎকারের সুযোগ চেয়ে সমাপ্তি",
@@ -2049,12 +2201,12 @@ W("w-govt-4","govt","ethics","essay",20,25,350,
  "Write an essay on ‘The Role of Citizens in Preventing Corruption’.",
  "দুর্নীতির ক্ষতি: সেবা, অর্থনীতি, আস্থা | নাগরিকের দায়িত্ব: ঘুষ না দেওয়া, তথ্য জানা | অভিযোগ ও সামাজিক প্রতিরোধ | তরুণ ও গণমাধ্যমের ভূমিকা | সততাই টেকসই সমাধান",
  "Harm of corruption: services, economy, trust | Citizen’s duty: refuse bribes, know your rights | Complaints and social resistance | Role of youth and media | Integrity as the lasting solution"),
-W("w-govt-5","govt","math","math",10,10,80,
+W("w-govt-5","govt","math","math",10,10,40,
  "৫টি সংখ্যার গড় ৪০। ষষ্ঠ সংখ্যা ৭০ যোগ করলে নতুন গড় কত হবে?",
  "The average of 5 numbers is 40. If a sixth number, 70, is added, what is the new average?",
  "৫টি সংখ্যার যোগফল = 5 × 40 = 200 | নতুন যোগফল = 200 + 70 = 270 | নতুন গড় = 270 ÷ 6 | = 45 | ধাপগুলো পরিষ্কার করে লিখুন",
  "Sum of 5 numbers = 5 × 40 = 200 | New sum = 200 + 70 = 270 | New average = 270 ÷ 6 | = 45 | Write each step clearly"),
-W("w-govt-6","govt","english","translation",10,15,120,
+W("w-govt-6","govt","english","translation",10,15,40,
  "Translate into English: ‘সময় কারও জন্য অপেক্ষা করে না। যে ছাত্র সময়ের মূল্য বোঝে, সে পরীক্ষায় ভালো করে। তাই প্রতিদিনের পড়া প্রতিদিন শেষ করা উচিত।’",
  "Translate into English: ‘সময় কারও জন্য অপেক্ষা করে না। যে ছাত্র সময়ের মূল্য বোঝে, সে পরীক্ষায় ভালো করে। তাই প্রতিদিনের পড়া প্রতিদিন শেষ করা উচিত।’",
  "‘কারও জন্য অপেক্ষা করে না’ = waits for no one | ‘সময়ের মূল্য বোঝে’ = understands the value of time | ‘ভালো করে’ = does well | ‘উচিত’ = should | সহজ ও সঠিক English বাক্য",
@@ -2064,7 +2216,7 @@ W("w-govt-7","govt","ict","analytical",15,20,300,
  "Discuss the benefits and challenges of digitalisation in government services.",
  "সুবিধা: দ্রুত সেবা, কম হয়রানি, স্বচ্ছতা | অনলাইন আবেদন ও পেমেন্ট | চ্যালেঞ্জ: ইন্টারনেট, দক্ষতা, তথ্য নিরাপত্তা | প্রবীণ ও গ্রামের মানুষের জন্য সহায়তা কেন্দ্র | ধাপে ধাপে সবার জন্য সেবা",
  "Benefits: faster service, less harassment, transparency | Online applications and payments | Challenges: internet, skills, data security | Help centres for elderly and rural people | Step by step, service for all"),
-W("w-govt-8","govt","bangla","precis",10,15,80,
+W("w-govt-8","govt","bangla","precis",10,15,35,
  "নিচের অনুচ্ছেদের সারাংশ লিখুন: ‘বই মানুষের সবচেয়ে ভালো বন্ধু। বই পড়লে জ্ঞান বাড়ে, মন প্রসারিত হয় এবং অন্যের জীবনের অভিজ্ঞতা থেকে শেখা যায়। যারা নিয়মিত বই পড়ে, তাদের ভাষা ও চিন্তা দুটোই সমৃদ্ধ হয়। তাই ছাত্রজীবন থেকেই বই পড়ার অভ্যাস গড়ে তোলা উচিত।’",
  "Write a précis of the passage: ‘বই মানুষের সবচেয়ে ভালো বন্ধু। বই পড়লে জ্ঞান বাড়ে, মন প্রসারিত হয় এবং অন্যের জীবনের অভিজ্ঞতা থেকে শেখা যায়। যারা নিয়মিত বই পড়ে, তাদের ভাষা ও চিন্তা দুটোই সমৃদ্ধ হয়। তাই ছাত্রজীবন থেকেই বই পড়ার অভ্যাস গড়ে তোলা উচিত।’ (Books are our best friend; reading enriches knowledge, mind, language and thought, so the habit should start in student life.)",
  "মূল ভাব: বই পড়ার উপকারিতা | জ্ঞান, মন, ভাষা ও চিন্তার উন্নতি | নিজের ভাষায় লিখুন | প্রায় এক-তৃতীয়াংশ শব্দে | একটি উপযুক্ত শিরোনাম দিন",
@@ -2075,12 +2227,12 @@ W("w-teach-1","teacher","bangla","essay",20,25,350,
  "Write an essay on ‘The Importance of Mother Tongue in Primary Education’.",
  "শিশু মাতৃভাষায় সহজে বোঝে | পড়া ও গণিতে ভিত্তি শক্ত হয় | ঝরে পড়া কমে | অন্য ভাষা শেখাও সহজ হয় | শিক্ষকের করণীয়: আনন্দময় পাঠদান",
  "Children understand best in their mother tongue | Strong foundation in reading and maths | Less dropout | Learning other languages becomes easier | Teacher’s role: joyful teaching"),
-W("w-teach-2","teacher","bangla","letter",10,15,180,
+W("w-teach-2","teacher","bangla","letter",10,15,140,
  "অসুস্থতার কারণে তিন দিনের ছুটি চেয়ে প্রধান শিক্ষকের কাছে একটি দরখাস্ত লিখুন।",
  "Write an application to the head teacher asking for three days’ leave due to illness.",
  "তারিখ ও প্রাপক | বিষয়: ছুটির আবেদন | অসুস্থতার কথা সংক্ষেপে | ছুটির তারিখ স্পষ্ট করে | ক্লাসের বিকল্প ব্যবস্থার কথা ও স্বাক্ষর",
  "Date and recipient | Subject: Application for leave | Illness mentioned briefly | Leave dates stated clearly | Class cover arrangement and signature"),
-W("w-teach-3","teacher","math","math",10,12,100,
+W("w-teach-3","teacher","math","math",10,12,50,
  "১৫ জন শ্রমিক একটি কাজ ১২ দিনে শেষ করতে পারে। ২০ জন শ্রমিক একই কাজ কত দিনে শেষ করবে? ধাপে ধাপে সমাধান করুন।",
  "15 workers can finish a work in 12 days. In how many days will 20 workers finish the same work? Solve step by step.",
  "মোট কাজ = 15 × 12 = 180 শ্রমিক-দিন | ২০ জনের সময় = 180 ÷ 20 | = 9 দিন | বেশি শ্রমিক, কম সময় — ব্যস্তানুপাত | উত্তর: ৯ দিন",
@@ -2100,12 +2252,12 @@ W("w-teach-6","teacher","bd","analytical",15,20,300,
  "Discuss the causes of dropout in primary schools and the teacher’s role in preventing it.",
  "কারণ: দারিদ্র্য, দূরত্ব, অনাগ্রহ | মেয়ে শিশু ও প্রতিবন্ধী শিশুর বাধা | শিক্ষকের ভূমিকা: নিয়মিত খোঁজ, অভিভাবক সভা | আনন্দময় ও ভয়মুক্ত ক্লাস | উপবৃত্তি ও মিড-ডে মিলের সহায়তা",
  "Causes: poverty, distance, lack of interest | Barriers for girls and children with disabilities | Teacher’s role: regular follow-up, parent meetings | Joyful, fear-free classroom | Support from stipends and mid-day meals"),
-W("w-teach-7","teacher","english","translation",10,15,120,
+W("w-teach-7","teacher","english","translation",10,15,40,
  "Translate into English: ‘শিক্ষক জাতি গড়ার কারিগর। একজন ভালো শিক্ষক শুধু বইয়ের জ্ঞান দেন না, তিনি শিক্ষার্থীর চরিত্রও গঠন করেন।’",
  "Translate into English: ‘শিক্ষক জাতি গড়ার কারিগর। একজন ভালো শিক্ষক শুধু বইয়ের জ্ঞান দেন না, তিনি শিক্ষার্থীর চরিত্রও গঠন করেন।’",
  "‘জাতি গড়ার কারিগর’ = builder of the nation | ‘শুধু … না’ = not only … | ‘চরিত্র গঠন করেন’ = builds character | দুটি বাক্যের ভাব ঠিক রাখুন | সহজ English ব্যবহার করুন",
  "‘জাতি গড়ার কারিগর’ = builder of the nation | ‘শুধু … না’ = not only … | ‘চরিত্র গঠন করেন’ = builds character | Keep the sense of both sentences | Use simple English"),
-W("w-teach-8","teacher","bangla","comprehension",15,20,200,
+W("w-teach-8","teacher","bangla","comprehension",15,20,100,
  "অনুচ্ছেদটি পড়ে উত্তর দিন: ‘রহিম প্রতিদিন ভোরে ঘুম থেকে ওঠে। সে প্রথমে কিছুক্ষণ ব্যায়াম করে, তারপর পড়তে বসে। নিয়মিত পড়ার কারণে সে পরীক্ষায় ভালো ফল করে। তার শিক্ষক বলেন, সাফল্যের মূল চাবিকাঠি হলো নিয়মিততা।’ প্রশ্ন: (ক) রহিম ভোরে কী করে? (খ) সে কেন ভালো ফল করে? (গ) শিক্ষকের মতে সাফল্যের চাবিকাঠি কী?",
  "Read the passage and answer: ‘রহিম প্রতিদিন ভোরে ঘুম থেকে ওঠে। সে প্রথমে কিছুক্ষণ ব্যায়াম করে, তারপর পড়তে বসে। নিয়মিত পড়ার কারণে সে পরীক্ষায় ভালো ফল করে। তার শিক্ষক বলেন, সাফল্যের মূল চাবিকাঠি হলো নিয়মিততা।’ (Rahim wakes early, exercises, then studies regularly and does well; his teacher says regularity is the key to success.) Questions: (a) What does Rahim do in the morning? (b) Why does he do well? (c) What is the key to success, according to his teacher?",
  "(ক) ব্যায়াম করে, তারপর পড়তে বসে | (খ) নিয়মিত পড়ার কারণে | (গ) নিয়মিততা | নিজের ভাষায় পূর্ণ বাক্যে উত্তর | প্রতিটি উত্তরের জন্য আলাদা অনুচ্ছেদ",
@@ -2775,10 +2927,12 @@ function renderDashboard(){
   var wDone = WRITTEN.filter(function(w){ var st=writtenStatus(w); return st==="done"||st==="due"; }).length;
   var wDue = writtenDueList().length;
   var wDaily = dailyWritten();
+  var wPerf = writtenPerfSummary();
   var writtenHtml = sectionHead(t("nav_written"),t("dash_written_t"),t("dash_written_d"))+
     '<div class="written-banner rv">'+
       '<span class="badge badge-green">'+num(WRITTEN.length)+' '+esc(t("questions_word"))+' · '+
         esc(fill(t("w_done_count"),{done:num(wDone),total:num(WRITTEN.length)}))+
+        (wPerf.count?' · '+esc(t("w_perf_avg"))+': '+esc(fill(t("w_percent"),{n:num(wPerf.avgPct)})):"")+
         (wDue?' · '+esc(t("w_due_title"))+': '+num(wDue):"")+'</span>'+
       '<h3 class="w-daily-q" style="margin-top:12px">✦ '+esc(t("w_daily"))+': '+esc(wDaily.q[L()])+'</h3>'+
       '<p>'+esc(WRITTEN_EXAMS.map(function(ex){return writtenExamLabel(ex);}).join(" · "))+
@@ -3487,7 +3641,7 @@ function stopWrittenTimer(){
 }
 function writtenEntry(id){
   if(!state.written) state.written = {};
-  if(!state.written[id]) state.written[id] = {draft:"", checks:[], rating:null, reviewDue:null, outlineOpen:false, updated:null};
+  if(!state.written[id]) state.written[id] = {draft:"", checks:[], rating:null, reviewDue:null, outlineOpen:false, updated:null, result:null};
   return state.written[id];
 }
 function writtenWordCount(text){
@@ -3524,6 +3678,472 @@ function writtenMeta(w){
     '<span class="badge badge-grey">⏱ '+esc(fill(t("w_minutes"),{n:num(w.minutes)}))+'</span>'+
     '<span class="badge badge-grey">'+esc(fill(t("w_words"),{n:num(w.words)}))+'</span>';
 }
+/* ---- written auto-marking (client-side rubric) ----
+   Marks the draft like an examiner's rubric: outline-point coverage
+   (keywords from both language versions of each point, so Bangla or
+   English answers both match), length vs the suggested words,
+   structure (paragraphs / intro / conclusion / letter format / maths
+   steps) and language (vocabulary variety, sentence length,
+   punctuation, repetition). It is an estimate, labelled as such. */
+function fmtMarks(n){
+  var v = Math.round(n*10)/10;
+  return num(v % 1 === 0 ? String(Math.round(v)) : String(v));
+}
+function wHash(text){
+  var h = 0, s = String(text||"");
+  for(var i=0;i<s.length;i++){ h = ((h<<5)-h+s.charCodeAt(i))|0; }
+  return h+":"+s.length;
+}
+function wNormDigits(text){
+  var out = String(text||"").replace(/[০-৯]/g,function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+  while(/([0-9]),([0-9])/.test(out)) out = out.replace(/([0-9]),([0-9])/g,"$1$2");
+  return out;
+}
+function wTokens(text){
+  var m = wNormDigits(text).toLowerCase()
+    .match(/[a-z]+(?:'[a-z]+)?|[0-9]+(?:\.[0-9]+)?|[ঀ-৾‌]+/g);
+  return m || [];
+}
+var W_STOP = {};
+("the a an and or of to in on for with by from as at is are was were be been being it its this that these those not only also more most other into than then so such can could should would will may might do does did have has had he she they we you i his her their our your my one two first second write writing answer question using use used give given mention keep make makes way ways etc per about over under between through during before after each every all any no if but because while when where which who what how why very much many own same such too just sentence sentences sentenc structure natural conditional sense briefly word words simple correct english bangla suitable clearly step steps unit units length third " +
+"এবং ও আর কিন্তু তবে যে যা যার যাকে যাদের এই এটি এটা সেই সেটি সেটা একটি একটা কোনো কোন সব প্রতিটি প্রতি হয় হবে হয়েছে হচ্ছে হতে হলো ছিল আছে নেই নয় না করে করতে করার করা করুন দিয়ে দেওয়া দিতে নিয়ে জন্য থেকে মধ্যে উপর নিচে সাথে সঙ্গে বিষয়ে ক্ষেত্রে দ্বারা হিসেবে মতো মত আকারে ভাবে রূপে কেন কী কি কেমন কত যখন তখন যদি তাই অতএব সুতরাং অথবা বা কিংবা তথা অর্থাৎ যেমন তেমন লিখুন লেখা উত্তর প্রশ্ন ব্যবহার রাখুন দিন বলুন শুরু শেষ প্রথম দ্বিতীয় নিজের ভাষায় সহজ সঠিক পরিষ্কার সংক্ষেপে ভালো করা হয় করা যাবে পারা পারে পারি হয় না হলে হলে পরে আগে এখন তখন এই সেই ওই ঐ তার তাদের তিনি তাঁর আমি আমরা আপনি আপনারা সে তারা এর এতে এখানে সেখানে যেখানে যাতে যেন বলে বলা হয় করা দেওয়া নেওয়া রাখা থাকা থাকে থাকবে আছে ছিল হবে হয় হচ্ছে হয়েছে বাক্য বাক্যে বাক্যগঠন ভাব ঠিক স্বাভাবিক উপযুক্ত এককসহ প্রায়")
+.split(/\s+/).forEach(function(w){ W_STOP[w]=true; });
+var W_BN_SUFFIX = ["গুলোর","গুলির","গুলো","গুলি","দেরকে","সমূহ","টিতে","টিকে","টির","খানা","খানি","ভাবে","মূলক","রূপে","দিয়ে","নিয়ে","হয়ে","করে","থেকে","জন্য","মধ্যে","বিষয়ে","ক্ষেত্রে","দ্বারা","হিসেবে","আকারে","দের","টি","টার","টা","এর","কে","তে","য়ে","য়","র","ে"];
+function wStem(tok){
+  if(/^[a-z]/.test(tok)){
+    var s = tok.replace(/'s$/,"");
+    if(s.length>6 && /ing$/.test(s)) s = s.slice(0,-3);
+    else if(s.length>5 && /ies$/.test(s)) s = s.slice(0,-3)+"y";
+    else if(s.length>5 && /ed$/.test(s)) s = s.slice(0,-2);
+    else if(s.length>4 && /es$/.test(s)) s = s.slice(0,-2);
+    else if(s.length>3 && /s$/.test(s) && !/ss$/.test(s)) s = s.slice(0,-1);
+    return s;
+  }
+  for(var i=0;i<W_BN_SUFFIX.length;i++){
+    var suf = W_BN_SUFFIX[i];
+    if(tok.length - suf.length >= 3 && tok.slice(-suf.length)===suf)
+      return tok.slice(0, tok.length - suf.length);
+  }
+  return tok;
+}
+function wIsKeyword(tok){
+  if(W_STOP[tok]) return false;
+  if(/^[0-9]/.test(tok)) return true;
+  if(/^[a-z]/.test(tok)) return tok.length>=3;
+  return tok.length>=3;
+}
+function wPointKeywords(w, idx){
+  var seen = {}, out = [];
+  wTokens(w.points.bn[idx]+" "+w.points.en[idx]).forEach(function(tok){
+    if(!wIsKeyword(tok)) return;
+    var st = wStem(tok);
+    if(W_STOP[st] || seen[st]) return;
+    seen[st] = true;
+    out.push({k:st, w:/^[0-9]/.test(st)?2:(st.length>=7?1.2:1)});
+  });
+  out.sort(function(a,b){ return b.w-a.w || b.k.length-a.k.length; });
+  return out.slice(0,14);
+}
+function wKeywordHit(kw, draftSet, draftStems){
+  if(draftSet[kw]) return true;
+  for(var i=0;i<draftStems.length;i++){
+    var d = draftStems[i];
+    if(d.length<3 || kw.length<3) continue;
+    var short = d.length<kw.length?d:kw, long = d.length<kw.length?kw:d;
+    if(short.length>=4 && long.indexOf(short)===0) return true;
+  }
+  return false;
+}
+function wGradeKey(pct){
+  return pct>=80?"w_grade_excellent":pct>=70?"w_grade_verygood":pct>=60?"w_grade_good"
+    :pct>=50?"w_grade_fair":pct>=40?"w_grade_weak":"w_grade_poor";
+}
+function evaluateWritten(w, draft){
+  var text = String(draft||"");
+  var wc = writtenWordCount(text);
+  var toks = wTokens(text);
+  var stems = toks.map(wStem);
+  var draftSet = {}; stems.forEach(function(s){ draftSet[s]=true; });
+  var uniqStems = Object.keys(draftSet);
+
+  /* content: outline point coverage */
+  var pointWeights = [];
+  var pointScores = w.points.bn.map(function(_, idx){
+    var kws = wPointKeywords(w, idx);
+    pointWeights.push(kws.length ? Math.min(1, kws.length/4) : 0);
+    if(!kws.length) return 0;
+    var got = 0, total = 0;
+    kws.forEach(function(kw){
+      total += kw.w;
+      if(wKeywordHit(kw.k, draftSet, uniqStems)) got += kw.w;
+    });
+    var ratio = total ? got/total : 0;
+    return Math.min(1, Math.pow(ratio/0.5, 0.9));
+  });
+  var wSum = pointWeights.reduce(function(a,b){return a+b;},0);
+  var content = wSum
+    ? pointScores.reduce(function(a,sc,i){ return a+sc*pointWeights[i]; },0)/wSum*100
+    : 0;
+  pointScores = pointScores.map(function(sc,i){
+    return pointWeights[i] ? sc : content/100;
+  });
+
+  var lower = wNormDigits(text).toLowerCase();
+  var letterFormat = null, mathAnswer = null;
+  var letterMissing = [], mathMissingNums = [], mathExpectedNums = [];
+  if(w.type==="letter"){
+    var signals = [
+      /[0-9]{1,2}[\/\-.][0-9]{1,2}[\/\-.][0-9]{2,4}|তারিখ|date/.test(lower),
+      /বিষয়|subject/.test(lower),
+      /মহোদয়|প্রিয়|জনাব|dear|sir|madam/.test(lower),
+      /বিনীত|ইতি|yours|sincerely|faithfully|ধন্যবাদান্তে|আপনার বিশ্বস্ত/.test(lower),
+      /বরাবর|প্রাপক|manager|ব্যবস্থাপক|head teacher|প্রধান শিক্ষক|অফিসার|officer/.test(lower)
+    ];
+    letterFormat = signals.filter(Boolean).length / signals.length;
+    letterMissing = ["wm_fmt_date","wm_fmt_subject","wm_fmt_salutation",
+      "wm_fmt_closing","wm_fmt_address"].filter(function(_,i){ return !signals[i]; });
+    content = content*0.75 + letterFormat*25;
+  }
+  if(w.type==="math"){
+    var keyNums = [];
+    for(var pi=w.points.en.length-1; pi>=0 && !keyNums.length; pi--){
+      keyNums = wTokens(w.points.en[pi]+" "+w.points.bn[pi])
+        .filter(function(tok){ return /^[0-9]/.test(tok); });
+    }
+    var draftNums = {};
+    toks.forEach(function(tok){ if(/^[0-9]/.test(tok)) draftNums[tok.replace(/,/g,"")]=true; });
+    mathAnswer = keyNums.length
+      ? keyNums.filter(function(n){ return draftNums[n]; }).length / keyNums.length : 0;
+    mathExpectedNums = keyNums.filter(function(n,i){ return keyNums.indexOf(n)===i; });
+    mathMissingNums = mathExpectedNums.filter(function(n){ return !draftNums[n]; });
+    content = content*0.8 + mathAnswer*20;
+  }
+
+  /* length */
+  var target = w.words * (w.type==="math"?0.8 : 1);
+  var ratio = wc / Math.max(1,target);
+  var length = (ratio>=0.85 && ratio<=1.3) ? 100
+    : ratio<0.85 ? Math.max(5, 100*Math.pow(ratio/0.85,0.8))
+    : Math.max(60, 100-(ratio-1.3)*35);
+
+  /* structure */
+  var paras = text.split(/\n\s*\n/).map(function(x){return x.trim();}).filter(Boolean);
+  var lines = text.split(/\n/).map(function(x){return x.trim();}).filter(Boolean);
+  var sentences = text.split(/[।.!?]+/).map(function(x){return x.trim();})
+    .filter(function(x){ return writtenWordCount(x)>=2; });
+  var expectedParas = w.type==="essay"||w.type==="focus"||w.type==="analytical"
+      ? Math.max(3,Math.min(5,Math.round(w.words/130)))
+    : w.type==="shortnote" ? 2 : w.type==="letter" ? 4
+    : w.type==="comprehension" ? 3 : w.type==="precis" ? 1 : 2;
+  var actualParas = (w.type==="math"||w.type==="letter")
+    ? Math.max(paras.length, Math.min(lines.length,6)) : paras.length;
+  var paraScore = actualParas>=expectedParas
+    ? (actualParas>expectedParas*2.5 && w.type!=="math" ? 0.8 : 1)
+    : 0.3 + 0.7*(actualParas/Math.max(1,expectedParas));
+  var expectedSent = Math.max(3, Math.round(target/16));
+  var sentScore = Math.min(1, sentences.length/expectedSent);
+  if(w.type==="math") sentScore = Math.min(1, lines.length/4);
+  var tail = lower.slice(Math.floor(lower.length*0.7));
+  var hasConclusion = /উপসংহার|পরিশেষে|সুতরাং|অতএব|সবশেষে|শেষে বলা|in conclusion|therefore|thus|finally|to conclude|in short/.test(tail)
+    || paras.length>=3;
+  var firstParaWords = paras.length ? writtenWordCount(paras[0]) : 0;
+  var hasIntro = firstParaWords>=12 || w.type==="letter" || w.type==="math";
+  var frameScore = (hasIntro?0.5:0.15) + (hasConclusion?0.5:0.1);
+  if(w.type==="translation"||w.type==="precis"||w.type==="comprehension")
+    frameScore = Math.max(0.7, paraScore);
+  if(w.type==="letter" && letterFormat!==null) frameScore = letterFormat;
+  if(w.type==="math"){
+    var eq = (text.match(/=/g)||[]).length;
+    frameScore = Math.min(1, 0.3 + eq*0.2 + (mathAnswer?0.3:0));
+  }
+  var structure = paraScore*45 + sentScore*25 + frameScore*30;
+  if(w.type==="math") length = Math.max(length, Math.min(100, lines.length*22));
+
+  /* language */
+  var uniqueRatio = toks.length ? uniqStems.length/toks.length : 0;
+  var idealUnique = wc<80?0.72 : wc<200?0.62 : 0.52;
+  var vocabScore = Math.min(1, uniqueRatio/idealUnique);
+  var avgSent = sentences.length ? wc/sentences.length : wc;
+  var sentLenScore = w.type==="math" ? 0.85
+    : avgSent>=8 && avgSent<=24 ? 1
+    : avgSent<8 ? Math.max(0.3, avgSent/8)
+    : Math.max(0.25, 1-(avgSent-24)/30);
+  var endMarks = (text.match(/[।.!?]/g)||[]).length;
+  var punctScore = w.type==="math" ? Math.min(1,0.4+((text.match(/=/g)||[]).length)*0.2)
+    : Math.min(1, endMarks/Math.max(1,sentences.length));
+  var enToks = toks.filter(function(tok){ return /^[a-z]/.test(tok); }).length;
+  var language;
+  if(enToks > toks.length*0.6 && sentences.length){
+    var capOk = sentences.filter(function(sx){ return /^[A-Z0-9"“'(]/.test(sx); }).length;
+    language = vocabScore*35 + sentLenScore*30 + punctScore*20 +
+      (capOk/sentences.length)*15;
+  } else {
+    language = vocabScore*40 + sentLenScore*35 + punctScore*25;
+  }
+  var freq = {}, topShare = 0, topWord = "", topCount = 0;
+  stems.forEach(function(sx){ if(!W_STOP[sx] && sx.length>=3) freq[sx]=(freq[sx]||0)+1; });
+  Object.keys(freq).forEach(function(k){
+    if(freq[k]>topCount){ topCount=freq[k]; topWord=k; }
+    if(toks.length) topShare = Math.max(topShare, freq[k]/toks.length);
+  });
+  if(wc>50 && topShare>0.08) language -= Math.min(25,(topShare-0.08)*220);
+  language = Math.max(0, Math.min(100, language));
+
+  var rawContent=content, rawLength=length, rawStructure=structure, rawLanguage=language;
+  if(wc<50 && w.type!=="math") language = language*(0.45+0.55*wc/50);
+  var pctRaw = content*0.5 + length*0.15 + structure*0.2 + language*0.15;
+  var lengthCap = w.type==="math"
+    ? (lines.length>=4?100 : lines.length===3?85 : 70)
+    : ratio<0.25?45 : ratio<0.35?55 : ratio<0.5?64
+    : ratio<0.65?74 : ratio<0.8?82 : 100;
+  pctRaw = Math.min(pctRaw, lengthCap);
+  if(wc < 15 && w.type!=="math") pctRaw = Math.min(pctRaw, 32);
+  if(wc < 8 && w.type!=="math") pctRaw = Math.min(pctRaw, 20);
+  if(w.type==="math" && mathAnswer===0) pctRaw = Math.min(pctRaw, 45);
+  /* scale the breakdown by any cap so component marks add up to the total */
+  var capFactor = pctRaw>0 ? Math.min(1, pctRaw/Math.max(1,
+    content*0.5 + length*0.15 + structure*0.2 + language*0.15)) : 1;
+  if(capFactor<1){
+    content*=capFactor; length*=capFactor; structure*=capFactor; language*=capFactor;
+  }
+  if(wc>40 && uniqueRatio<0.25) pctRaw = Math.min(pctRaw, 35);
+  var score = Math.round(pctRaw/100*w.marks*2)/2;
+  var pct = Math.round(score/w.marks*100);
+
+  var covered = pointScores.filter(function(x){return x>=0.6;}).length;
+  var partial = pointScores.filter(function(x){return x>=0.3&&x<0.6;}).length;
+  var missed = pointScores.length - covered - partial;
+
+  var good = [], improve = [];
+  if(rawContent>=70) good.push("wf_content_good");
+  if(ratio>=0.85&&ratio<=1.3) good.push("wf_length_good");
+  if(rawStructure>=75) good.push("wf_structure_good");
+  if(rawLanguage>=75 && wc>=40) good.push("wf_language_good");
+  if(!good.length) good.push("wf_started_good");
+  if(missed+partial>0) improve.push("wf_missed_points");
+  if(ratio<0.7) improve.push("wf_length_short");
+  else if(ratio>1.45) improve.push("wf_length_long");
+  if(w.type==="letter" && letterFormat!==null && letterFormat<0.7) improve.push("wf_letter_format");
+  else if(w.type==="math" && mathAnswer!==null && mathAnswer<1) improve.push("wf_math_answer");
+  else if(actualParas<expectedParas && w.type!=="precis" && w.type!=="translation") improve.push("wf_paras_few");
+  else if(!hasConclusion && ["essay","focus","analytical","shortnote"].indexOf(w.type)>=0) improve.push("wf_conclusion_missing");
+  if(avgSent>26 && w.type!=="math") improve.push("wf_sent_long");
+  else if(wc>50 && topShare>0.08) improve.push("wf_repeat");
+  else if(rawLanguage<60) improve.push("wf_language_weak");
+  var losses = [["w_verdict_content",(100-rawContent)*0.5],
+    ["w_verdict_length",(100-rawLength)*0.15 + (ratio<0.8&&w.type!=="math"?(0.8-ratio)*25:0)],
+    ["w_verdict_structure",(100-rawStructure)*0.2],
+    ["w_verdict_language",(100-rawLanguage)*0.15]];
+  losses.sort(function(a,b){ return b[1]-a[1]; });
+  var verdict = losses[0][1] < 4 ? "w_verdict_balanced" : losses[0][0];
+
+  /* pinpointed mistakes: exactly where, and roughly what each cost */
+  var lostContent = w.marks*0.5*(1-content/100);
+  var lostLength = w.marks*0.15*(1-length/100);
+  var lostStructure = w.marks*0.2*(1-structure/100);
+  var lostLanguage = w.marks*0.15*(1-language/100);
+  var mistakes = [];
+  var pointGapSum = pointScores.reduce(function(a,sc,i){
+    return a+(1-sc)*pointWeights[i]; },0);
+  pointScores.forEach(function(sc,i){
+    if(sc>=0.6 || !pointWeights[i]) return;
+    mistakes.push({k:sc>=0.3?"wm_point_partial":"wm_point_missed", point:i,
+      lost:pointGapSum?Math.round(lostContent*(1-sc)*pointWeights[i]/pointGapSum*10)/10:0});
+  });
+  if(ratio<0.7 && w.type!=="math") mistakes.push({k:"wm_length_short", words:wc,
+    target:Math.round(target), lost:Math.round(lostLength*10)/10});
+  else if(ratio>1.45 && w.type!=="math") mistakes.push({k:"wm_length_long", words:wc,
+    target:Math.round(target), lost:Math.round(lostLength*10)/10});
+  var structMistakes = [];
+  if(w.type==="letter" && letterMissing.length)
+    structMistakes.push({k:"wm_letter_format", items:letterMissing});
+  else if(w.type==="math"){
+    if(mathMissingNums.length) structMistakes.push({k:"wm_math_answer",
+      expected:mathExpectedNums.join(", ")});
+    if(lines.length<4) structMistakes.push({k:"wm_math_steps"});
+  } else {
+    if(actualParas<expectedParas && w.type!=="precis" && w.type!=="translation")
+      structMistakes.push({k:"wm_paras_few", paras:actualParas, expected:expectedParas});
+    if(!hasIntro && ["essay","focus","analytical","shortnote"].indexOf(w.type)>=0)
+      structMistakes.push({k:"wm_no_intro"});
+    if(!hasConclusion && sentences.length &&
+       ["essay","focus","analytical","shortnote"].indexOf(w.type)>=0)
+      structMistakes.push({k:"wm_no_conclusion",
+        excerpt:sentences[sentences.length-1].slice(0,90)});
+  }
+  structMistakes.forEach(function(m){
+    m.lost = Math.round(lostStructure/Math.max(1,structMistakes.length)*10)/10;
+    mistakes.push(m);
+  });
+  var langMistakes = [];
+  var longSent = null;
+  sentences.forEach(function(sx){
+    var n = writtenWordCount(sx);
+    if(n>32 && (!longSent || n>longSent.words)) longSent = {words:n, excerpt:sx};
+  });
+  if(longSent && w.type!=="math") langMistakes.push({k:"wm_long_sentence",
+    words:longSent.words,
+    excerpt:longSent.excerpt.split(/\s+/).slice(0,14).join(" ")});
+  if(wc>50 && topShare>0.06 && topCount>=5)
+    langMistakes.push({k:"wm_repeat_word", word:topWord, n:topCount});
+  for(var di=1; di<stems.length; di++){
+    if(stems[di]===stems[di-1] && /^[a-z]/.test(stems[di]) &&
+       stems[di].length>=3 && !W_STOP[stems[di]]){
+      langMistakes.push({k:"wm_duplicate",
+        excerpt:toks.slice(Math.max(0,di-2),di+2).join(" ")}); break;
+    }
+  }
+  if(wc>40 && w.type!=="math" && endMarks < sentences.length/2)
+    langMistakes.push({k:"wm_no_punct"});
+  if(enToks > toks.length*0.6){
+    var capBad = sentences.filter(function(sx){ return /^[a-z]/.test(sx); });
+    if(capBad.length) langMistakes.push({k:"wm_capital", n:capBad.length,
+      excerpt:capBad[0].split(/\s+/).slice(0,10).join(" ")});
+  }
+  langMistakes.forEach(function(m){
+    m.lost = Math.round(lostLanguage/Math.max(1,langMistakes.length)*10)/10;
+    mistakes.push(m);
+  });
+  mistakes = mistakes.filter(function(m){ return m.lost>=0.1; })
+    .sort(function(a,b){ return b.lost-a.lost; }).slice(0,10);
+
+  return {
+    score:score, total:w.marks, pct:pct, grade:wGradeKey(pct),
+    content:Math.round(content), length:Math.round(length),
+    structure:Math.round(structure), language:Math.round(language),
+    points:pointScores.map(function(x){ return Math.round(x*100); }),
+    covered:covered, partial:partial, missed:missed, words:wc,
+    raw:{content:Math.round(rawContent), length:Math.round(rawLength),
+      structure:Math.round(rawStructure), language:Math.round(rawLanguage)},
+    details:{target:Math.round(target), ratio:Math.round(ratio*100),
+      paras:actualParas, expectedParas:expectedParas, lines:lines.length,
+      sentences:sentences.length, avgSent:Math.round(avgSent),
+      unique:Math.round(uniqueRatio*100), topShare:Math.round(topShare*100),
+      hasIntro:!!hasIntro, hasConclusion:!!hasConclusion,
+      letterFormat:letterFormat===null?null:Math.round(letterFormat*100),
+      mathAnswer:mathAnswer===null?null:Math.round(mathAnswer*100)},
+    verdict:verdict, mistakes:mistakes,
+    good:good.slice(0,3), improve:improve.slice(0,4),
+    hash:wHash(text), at:new Date().toISOString()
+  };
+}
+function writtenPerfSummary(){
+  var count=0, obtained=0, total=0, bestPct=0, weak=0;
+  WRITTEN.forEach(function(w){
+    var e=(state.written||{})[w.id];
+    if(e && e.result){
+      count++; obtained+=e.result.score; total+=e.result.total;
+      bestPct=Math.max(bestPct,e.result.pct);
+      if(e.result.pct<50) weak++;
+    }
+  });
+  return {count:count, obtained:obtained, total:total, bestPct:bestPct, weak:weak,
+    avgPct: total?Math.round(obtained/total*100):0};
+}
+function writtenScoreBadge(w){
+  var e=(state.written||{})[w.id];
+  if(!e || !e.result) return "";
+  var r=e.result, stale = r.hash!==wHash(e.draft||"");
+  var cls = r.pct>=60?"badge-green":r.pct>=45?"badge-sample":"badge-red";
+  return '<span class="badge '+cls+'">'+esc(fill(t("w_score_badge"),
+    {score:fmtMarks(r.score), total:fmtMarks(r.total), pct:num(r.pct)}))+
+    (stale?" ↻":"")+'</span>';
+}
+function writtenResultHtml(w, e){
+  var r = e.result; if(!r) return "";
+  var stale = r.hash!==wHash(e.draft||"");
+  var cls = r.pct>=60?"":r.pct>=45?" mid":" weak";
+  var d = r.details || {};
+  var whyContent = fill(t("w_why_content"),{covered:num(r.covered),
+    total:num(w.points[L()].length), partial:num(r.partial), missed:num(r.missed)});
+  var whyLength = fill(t("w_why_length"),{words:num(r.words),
+    target:num(d.target||w.words),
+    ratio:num(d.ratio!==undefined?d.ratio:Math.round(r.words/Math.max(1,w.words)*100))});
+  var whyStructure = w.type==="letter" && d.letterFormat!==null && d.letterFormat!==undefined
+      ? fill(t("w_why_letter"),{n:num(d.letterFormat)})
+    : w.type==="math"
+      ? fill(t("w_why_math"),{lines:num(d.lines||0),
+          answer:(d.mathAnswer>=100?"✓":d.mathAnswer>0?"◐":"✗")})
+    : ["translation","precis","comprehension"].indexOf(w.type)>=0
+      ? fill(t("w_why_paras"),{paras:num(d.paras||0), expected:num(d.expectedParas||0)})
+    : fill(t("w_why_structure"),{paras:num(d.paras||0), expected:num(d.expectedParas||0),
+        intro:d.hasIntro?"✓":"✗", conclusion:d.hasConclusion?"✓":"✗"});
+  var whyLanguage = fill(t("w_why_language"),{sentences:num(d.sentences||0),
+    avg:num(d.avgSent||0), unique:num(d.unique||0)});
+  var comps = [["w_comp_content",r.content,0.5,whyContent],
+    ["w_comp_length",r.length,0.15,whyLength],
+    ["w_comp_structure",r.structure,0.2,whyStructure],
+    ["w_comp_language",r.language,0.15,whyLanguage]];
+  var bdHtml = comps.map(function(c){
+    var max = r.total*c[2], got = max*c[1]/100, lost = max-got;
+    return '<div class="bd"><b>'+esc(t(c[0]))+'</b><span class="bd-marks">'+
+      fmtMarks(got)+' / '+fmtMarks(max)+'</span> <span class="small muted">'+
+      esc(fill(t("w_percent"),{n:num(c[1])}))+'</span>'+
+      '<div class="bar"><i style="width:'+c[1]+'%"></i></div>'+
+      '<div class="bd-why">'+esc(c[3])+'</div>'+
+      '<div class="bd-lost'+(lost<0.05?" none":"")+'">'+
+      esc(lost<0.05 ? t("w_full_marks")
+        : fill(t("w_lost"),{n:fmtMarks(lost)}))+'</div></div>';
+  }).join("");
+  var ptsHtml = w.points[L()].map(function(pt,i){
+    var ps = (r.points&&r.points[i])||0;
+    var st = ps>=60?["ok","✓","w_point_covered"]:ps>=30?["part","◐","w_point_partial"]:["miss","✗","w_point_missed"];
+    return '<li class="'+st[0]+'"><span class="p-ico">'+st[1]+'</span><span>'+esc(pt)+
+      ' <span class="badge badge-grey">'+esc(t(st[2]))+'</span></span></li>';
+  }).join("");
+  function fbList(keys){
+    return (keys||[]).map(function(k){
+      return '<li>'+esc(fill(t(k),{n:num((r.missed||0)+(r.partial||0))}))+'</li>';
+    }).join("");
+  }
+  return '<div class="result-box'+cls+'" id="wResult" tabindex="-1">'+
+    '<div class="row"><h3>'+esc(t("w_result_title"))+'</h3>'+
+    '<span class="badge badge-sample">'+esc(t("w_estimated"))+'</span>'+
+    '<span class="badge '+(r.pct>=60?"badge-green":r.pct>=45?"badge-sample":"badge-red")+'">'+
+    esc(t(r.grade))+'</span><span class="spacer"></span>'+
+    '<span class="small muted">'+esc(t("w_evaluated_on"))+': '+esc(fmtDate(r.at))+
+    (r.attempts?' · '+esc(fill(t("w_attempts"),{n:num(r.attempts)})):"")+
+    (r.bestScore!==undefined && r.bestScore>r.score
+      ? ' · '+esc(fill(t("w_best"),{score:fmtMarks(r.bestScore),total:fmtMarks(r.total)})):"")+
+    '</span></div>'+
+    '<div class="score-big">'+esc(fill(t("w_score_of"),
+      {score:fmtMarks(r.score), total:fmtMarks(r.total)}))+
+    ' <small>· '+esc(fill(t("w_percent"),{n:num(r.pct)}))+'</small></div>'+
+    '<div class="small muted">'+
+    esc(fill(t("w_word_count"),{n:num(r.words),target:num(w.words)}))+'</div>'+
+    '<div class="bar" style="height:12px"><i style="width:'+r.pct+'%"></i></div>'+
+    (r.verdict?'<p style="margin:12px 0 0"><strong>'+esc(t(r.verdict))+'</strong></p>':"")+
+    (stale?'<p class="small" style="margin:12px 0 0"><strong>'+esc(t("w_stale"))+'</strong></p>':"")+
+    '<div class="breakdown">'+bdHtml+'</div>'+
+    '<h3 style="font-size:1.02rem">'+esc(t("w_points_title"))+' ('+
+    num(r.covered)+'/'+num(w.points[L()].length)+')</h3>'+
+    '<ul class="point-list">'+ptsHtml+'</ul>'+
+    '<h3 style="font-size:1.02rem;margin-top:16px">'+esc(t("w_mistakes_where"))+'</h3>'+
+    ((r.mistakes&&r.mistakes.length)
+      ? '<ul class="point-list">'+r.mistakes.map(function(m){
+          var params = {point:(m.point!==undefined?w.points[L()][m.point]:""),
+            words:num(m.words||0), target:num(m.target||0),
+            paras:num(m.paras||0), expected:num(m.expected||0),
+            excerpt:m.excerpt||"", word:m.word||"", n:num(m.n||0),
+            items:(m.items||[]).map(function(k){return t(k);}).join(", ")};
+          if(m.k==="wm_math_answer") params.expected = num(m.expected||"");
+          return '<li class="miss"><span class="p-ico">✗</span><span>'+
+            esc(fill(t(m.k),params))+
+            ' <span class="badge badge-red">'+
+            esc(fill(t("w_lost_approx"),{n:fmtMarks(m.lost||0)}))+
+            '</span></span></li>';
+        }).join("")+'</ul>'
+      : '<p class="small" style="margin:6px 0">✓ '+esc(t("w_mistakes_none"))+'</p>')+
+    '<div class="feedback-grid"><div><h3 style="font-size:1.02rem">✓ '+esc(t("w_strengths"))+
+    '</h3><ul>'+fbList(r.good)+'</ul></div>'+
+    '<div><h3 style="font-size:1.02rem">✎ '+esc(t("w_improve"))+'</h3><ul>'+
+    (fbList(r.improve)||'<li>—</li>')+'</ul></div></div>'+
+    '<p class="small muted" style="margin:14px 0 0">'+esc(t("w_result_note"))+
+    (e.rating?' '+esc(t(e.rating==="weak"?"w_rated_weak":e.rating==="ok"?"w_rated_ok":"w_rated_good"))+
+      (e.reviewDue?' '+esc(t("due_on"))+': '+esc(fmtDate(e.reviewDue)):""):"")+'</p>'+
+    '</div>';
+}
+
 function openWritten(id){
   writtenOpenId = id;
   if(currentView!=="written") showView("written");
@@ -3535,6 +4155,17 @@ function renderWritten(){
   var doneCount = WRITTEN.filter(function(w){ var st=writtenStatus(w); return st==="done"||st==="due"; }).length;
   var due = writtenDueList();
   var daily = dailyWritten();
+  var perf = writtenPerfSummary();
+  var perfHtml = perf.count
+    ? '<div class="card perf-strip"><div><div class="perf-num">'+esc(t("w_perf_title"))+'</div>'+
+      '<div class="perf-label">'+esc(fill(t("w_done_count"),{done:num(doneCount),total:num(WRITTEN.length)}))+'</div></div>'+
+      '<div><div class="perf-num">'+num(perf.count)+'</div><div class="perf-label">'+esc(t("w_perf_evaluated"))+'</div></div>'+
+      '<div><div class="perf-num">'+esc(fill(t("w_percent"),{n:num(perf.avgPct)}))+'</div><div class="perf-label">'+esc(t("w_perf_avg"))+'</div></div>'+
+      '<div><div class="perf-num">'+fmtMarks(perf.obtained)+' / '+fmtMarks(perf.total)+'</div><div class="perf-label">'+esc(t("w_perf_total"))+'</div></div>'+
+      '<div><div class="perf-num">'+esc(fill(t("w_percent"),{n:num(perf.bestPct)}))+'</div><div class="perf-label">'+esc(t("w_perf_best"))+'</div></div>'+
+      '<div><div class="perf-num">'+num(perf.weak)+'</div><div class="perf-label">'+esc(t("w_perf_weak"))+'</div></div></div>'
+    : '<div class="card perf-strip"><div><div class="perf-num">'+esc(t("w_perf_title"))+'</div>'+
+      '<div class="perf-label">'+esc(t("w_perf_none"))+'</div></div></div>';
 
   var guideColors = {bcs:"#0a7a5c", bank:"#7c3aed", govt:"#e8760a", teacher:"#2563eb"};
   var guideHtml = '<h3 class="section-title" style="font-size:1.25rem">'+esc(t("w_guide_title"))+'</h3>'+
@@ -3594,7 +4225,7 @@ function renderWritten(){
         var wc = e ? writtenWordCount(e.draft) : 0;
         return '<div class="card w-card"><div class="w-meta">'+writtenBadges(w)+'</div>'+
           '<p class="w-q">'+esc(w.q[L()])+'</p>'+
-          '<div class="w-meta" style="margin-bottom:14px">'+writtenMeta(w)+
+          '<div class="w-meta" style="margin-bottom:14px">'+writtenMeta(w)+writtenScoreBadge(w)+
           (wc?'<span class="badge badge-grey">'+esc(fill(t("w_word_count"),{n:num(wc),target:num(w.words)}))+'</span>':"")+
           (e&&e.reviewDue?'<span class="badge badge-grey">'+esc(t("due_on"))+': '+esc(fmtDate(e.reviewDue))+'</span>':"")+
           '</div>'+
@@ -3615,7 +4246,8 @@ function renderWritten(){
       (due.length?' · '+esc(t("w_due_title"))+': '+num(due.length):"")+'</p>'+
       '<div class="row"><button type="button" class="btn btn-amber" id="wDailyBtn">'+uiIcon("written",19)+
       esc(t("w_start"))+'</button>'+
-      '<span class="w-meta">'+writtenBadges(daily)+writtenMeta(daily)+'</span></div></div>'+
+      '<span class="w-meta">'+writtenBadges(daily)+writtenMeta(daily)+writtenScoreBadge(daily)+'</span></div></div>'+
+    perfHtml+
     (due.length
       ? '<div class="card" style="margin-bottom:18px"><h3>'+esc(t("w_due_title"))+
         ' <span class="badge badge-red">'+num(due.length)+'</span></h3><ul class="list">'+
@@ -3693,6 +4325,13 @@ function renderWrittenWorkspace(w){
       esc(fill(t("w_word_count"),{n:num(wc),target:num(w.words)}))+'</span>'+
     '<div class="progress-wrap"><div class="bar"><i id="wBar" style="width:'+pct+'%"></i></div></div>'+
     '<span class="small muted">'+esc(t("w_autosave"))+'</span></div>'+
+    '<div class="submit-row"><button type="button" class="btn btn-amber btn-lg" id="wSubmit">'+
+      uiIcon("written",20)+esc(t(e.result?"w_resubmit":"w_submit"))+'</button>'+
+    '<span class="small muted">'+esc(t("w_submit_note"))+'</span></div>'+
+    '<p class="small" id="wStaleNote" style="margin:10px 0 0;display:'+
+      (e.result && e.result.hash!==wHash(e.draft||"") ? "block" : "none")+
+      '"><strong>'+esc(t("w_stale"))+'</strong></p>'+
+    writtenResultHtml(w,e)+
     '<div class="row" style="margin-top:16px"><button type="button" class="btn btn-ghost btn-sm" id="wDownload">'+
       esc(t("w_download"))+'</button>'+
     '<button type="button" class="btn btn-ghost btn-sm" id="wClear">'+esc(t("w_clear"))+'</button>'+
@@ -3731,6 +4370,31 @@ function renderWrittenWorkspace(w){
     var n = writtenWordCount(e.draft);
     document.getElementById("wCount").textContent = fill(t("w_word_count"),{n:num(n),target:num(w.words)});
     document.getElementById("wBar").style.width = Math.min(100,Math.round(n/Math.max(1,w.words)*100))+"%";
+    var staleNote = document.getElementById("wStaleNote");
+    if(staleNote) staleNote.style.display =
+      (e.result && e.result.hash!==wHash(e.draft||"")) ? "block" : "none";
+  });
+  document.getElementById("wSubmit").addEventListener("click",function(){
+    if(writtenWordCount(e.draft)===0){ toast(t("w_empty_warn")); answer.focus(); return; }
+    stopWrittenTimer();
+    var prev = e.result;
+    var result = evaluateWritten(w, e.draft);
+    result.attempts = (prev&&prev.attempts?prev.attempts:0)+1;
+    result.bestScore = Math.max(result.score, prev&&prev.bestScore!==undefined?prev.bestScore:0);
+    e.result = result;
+    e.rating = result.pct<50 ? "weak" : result.pct<75 ? "ok" : "good";
+    e.reviewDue = e.rating==="weak" ? addDays(new Date(),3).toISOString()
+      : e.rating==="ok" ? addDays(new Date(),7).toISOString() : null;
+    e.outlineOpen = true; e.updated = new Date().toISOString();
+    var today = new Date().toISOString().slice(0,10);
+    if(state.activityDates.indexOf(today)<0) state.activityDates.push(today);
+    save();
+    pushHistory("written", result.score, result.total);
+    toast(fill(t("w_score_of"),{score:fmtMarks(result.score),total:fmtMarks(result.total)})+
+      " · "+fill(t("w_percent"),{n:num(result.pct)})+" · "+t(result.grade));
+    renderWrittenWorkspace(w);
+    var box = document.getElementById("wResult");
+    if(box){ box.scrollIntoView({behavior:"smooth",block:"center"}); box.focus({preventScroll:true}); }
   });
   var toggle = document.getElementById("wTimerToggle");
   toggle.addEventListener("click",function(){
@@ -3768,13 +4432,21 @@ function renderWrittenWorkspace(w){
       var today = new Date().toISOString().slice(0,10);
       if(state.activityDates.indexOf(today)<0) state.activityDates.push(today);
       save();
-      pushHistory("written", rating==="weak"?0:1, 1);
+      if(!(e.result && e.result.hash===wHash(e.draft||"")))
+        pushHistory("written", rating==="weak"?0:1, 1);
       toast(t(rating==="weak"?"w_rated_weak":rating==="ok"?"w_rated_ok":"w_rated_good"));
       renderWrittenWorkspace(w);
     });
   });
   document.getElementById("wDownload").addEventListener("click",function(){
-    var text = w.q[L()]+"\n\n"+(e.draft||"")+"\n\n"+t("w_outline_title")+":\n"+
+    var text = w.q[L()]+"\n\n"+(e.draft||"")+"\n\n"+
+      (e.result ? t("w_result_title")+": "+
+        fill(t("w_score_of"),{score:fmtMarks(e.result.score),total:fmtMarks(e.result.total)})+
+        " ("+fill(t("w_percent"),{n:num(e.result.pct)})+", "+t(e.result.grade)+")\n"+
+        t("w_comp_content")+": "+e.result.content+"% · "+t("w_comp_length")+": "+e.result.length+
+        "% · "+t("w_comp_structure")+": "+e.result.structure+"% · "+
+        t("w_comp_language")+": "+e.result.language+"%\n\n" : "")+
+      t("w_outline_title")+":\n"+
       w.points[L()].map(function(pt,i){ return (i+1)+". "+pt; }).join("\n")+"\n";
     var blob = new Blob([text],{type:"text/plain;charset=utf-8"});
     var a = document.createElement("a");
@@ -3788,7 +4460,7 @@ function renderWrittenWorkspace(w){
     if(!armed){ armed=true; clearBtn.textContent=t("w_clear_confirm");
       setTimeout(function(){ armed=false; if(document.body.contains(clearBtn)) clearBtn.textContent=t("w_clear"); },4000);
       return; }
-    e.draft=""; e.checks=[]; e.rating=null; e.reviewDue=null; save(); renderWrittenWorkspace(w);
+    e.draft=""; e.checks=[]; e.rating=null; e.reviewDue=null; e.result=null; save(); renderWrittenWorkspace(w);
   });
 }
 
