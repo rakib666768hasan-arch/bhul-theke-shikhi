@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="ভুল থেকে শিখি — BCS, ব্যাংক ও সরকারি চাকরির MCQ প্র্যাকটিস, ভুলের খাতা ও ৩/৭ দিনের রিভিশন। Bhul Theke Shikhi: learn from every mistake." />
+<meta name="author" content="Rakibul Hasan" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -284,7 +285,7 @@ html[data-theme="dark"] .badge-sample{color:var(--amber)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq .faq-a{padding:0 20px 18px;color:var(--muted)}
 footer{margin-top:20px;color:#c9dbe6;background:linear-gradient(160deg,#06182b,#0b3552 60%,#07402f)}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:34px;padding:48px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.45fr .85fr .95fr 1.15fr;gap:34px;padding:48px 0 30px}
 footer h4{color:#fff;margin:0 0 14px;font-size:1.05rem}
 footer .f-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 footer .f-name{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;font-size:1.35rem;color:#fff}
@@ -292,8 +293,25 @@ footer p{font-size:.92rem;margin:0 0 10px}
 footer .f-links{display:grid;gap:4px}
 footer .f-links button{border:0;background:none;text-align:left;color:#c9dbe6;padding:6px 0;font-weight:600;min-height:36px}
 footer .f-links button:hover{color:#ffd98a}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding:17px 0 26px;font-size:.88rem;
-  display:flex;gap:10px 26px;flex-wrap:wrap}
+.f-founder{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;padding:18px}
+.f-person{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.f-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;font-size:1.25rem;color:#231600;
+  background:linear-gradient(140deg,#ffc65c,#f08c00)}
+.f-person-name{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800;
+  font-size:1.18rem;color:#fff;line-height:1.3}
+.f-founder p{margin:0 0 5px;color:#d7e6ee}
+.f-founder .f-loc{display:flex;align-items:center;gap:6px;color:#a9c2d1;margin-bottom:0}
+.f-notes{border-top:1px solid rgba(255,255,255,.14);padding:16px 0 2px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 34px}
+.f-notes p{font-size:.84rem;color:#a9c2d1;margin:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding:15px 0 26px;font-size:.88rem;
+  display:flex;gap:8px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.f-legal{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;color:#7e9aab}
+.f-legal button{border:0;background:none;color:#c9dbe6;padding:4px 0;font-weight:600;min-height:36px}
+.f-legal button:hover{color:#ffd98a}
+.f-updated{color:#a9c2d1}
 /* ---------- practice ---------- */
 .topic-card{text-align:left;width:100%;display:block;position:relative;overflow:hidden}
 .topic-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc,var(--green))}
@@ -451,6 +469,7 @@ label.field .field-hint{display:block;margin:5px 0 0;font-size:.85rem;color:var(
   .steps::before{display:none}
   .premium-banner{padding:30px 23px}
   .footer-grid{grid-template-columns:1fr;gap:24px;padding:38px 0 24px}
+  .f-notes{grid-template-columns:1fr}
   .badges-row{grid-template-columns:repeat(2,1fr)}
   .section-head{margin-top:36px}
 }
@@ -467,7 +486,7 @@ label.field .field-hint{display:block;margin:5px 0 0;font-size:.85rem;color:var(
 /* welcome intro */
 #welcomeSplash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;color:#fff;
   background:linear-gradient(140deg,#06182b,#0b3552 45%,#0a6e57 85%,#0da678);
-  animation:splashAuto .55s ease 2.5s forwards;cursor:pointer;overflow:hidden}
+  animation:splashAuto .55s ease 5.4s forwards;cursor:pointer;overflow:hidden}
 #welcomeSplash::before{content:"";position:absolute;inset:0;opacity:.55;
   background:radial-gradient(560px 380px at 85% -5%,rgba(255,182,58,.55),transparent 62%),
              radial-gradient(480px 380px at 5% 110%,rgba(229,72,77,.35),transparent 62%)}
@@ -487,6 +506,32 @@ label.field .field-hint{display:block;margin:5px 0 0;font-size:.85rem;color:var(
 .splash-tl{display:flex;justify-content:center;align-items:center;gap:0;margin-top:30px;opacity:0;animation:wordup .7s .85s ease forwards}
 .splash-tl .tl-dot{width:38px;height:38px}
 .splash-tl .tl-line{flex:0 0 54px}
+.splash-progress{width:min(300px,72vw);height:6px;margin:34px auto 0;border-radius:99px;
+  background:rgba(255,255,255,.22);overflow:hidden;opacity:0;animation:wordup .6s 1.15s ease forwards}
+.splash-progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#ffb43a,#7df0cd);animation:splashFill 4.5s linear forwards}
+@keyframes splashFill{to{width:100%}}
+.splash-loading{margin:14px 0 0;color:#e6f6ee;font-weight:700;font-size:.98rem;
+  opacity:0;animation:wordup .6s 1.3s ease forwards}
+.splash-skip{margin:6px 0 0;color:rgba(205,238,218,.75);font-size:.85rem;font-weight:600;
+  opacity:0;animation:wordup .6s 1.55s ease forwards}
+/* daily inspiration strip on the dashboard */
+.today-strip{position:relative;overflow:hidden;border-radius:22px;color:#fff;
+  padding:24px 28px;margin-bottom:18px;box-shadow:var(--shadow);
+  background:linear-gradient(118deg,#0b3552,#0a6e57 72%,#0da678)}
+.today-strip::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:radial-gradient(420px 240px at 94% -20%,rgba(255,182,58,.55),transparent 62%),
+             radial-gradient(340px 220px at -4% 118%,rgba(125,240,205,.35),transparent 62%)}
+.today-strip>*{position:relative;z-index:1}
+.today-meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;
+  font-size:.86rem;font-weight:800;letter-spacing:.3px;color:#ffd98a;margin-bottom:7px}
+.today-meta .today-date{color:#cdeeda;letter-spacing:0}
+.today-quote{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif;
+  font-size:clamp(1.18rem,2.6vw,1.55rem);font-weight:700;line-height:1.55;margin:0;max-width:44em}
+.stat-tile{position:relative;overflow:hidden}
+.stat-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#ffb43a,#0da678,#3b82f6)}
+.stat-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 @media (prefers-reduced-motion:reduce){#welcomeSplash{display:none}}
 </style>
 
@@ -718,6 +763,8 @@ bn:{
   import_q_fail:"প্রশ্নের ফাইলটি পড়া যায়নি। সঠিক স্কিমার JSON দিন।",
   import_q_help:"যাচাইকৃত প্রশ্নের সেট JSON আকারে যোগ করা যায় — প্রতিটি প্রশ্নে subject, chapter, exam, grade, ministry, year, question, options, answer, explanation ও source থাকবে। যোগ করা প্রশ্ন এই ব্রাউজারে সংরক্ষিত থাকবে এবং ব্যাকআপেও যাবে।",
   source_note:"উৎস/যাচাই", chapter_word:"অধ্যায়", retry_word:"পুনরায় চেষ্টা (ভুল প্রশ্নটি ফিরে এসেছে)", style_practice:"{exam}-ধাঁচের অনুশীলনী প্রশ্ন",
+  splash_loading:"আপনার ড্যাশবোর্ড সাজানো হচ্ছে…", splash_skip:"এড়িয়ে যেতে স্ক্রিনে চাপ দিন",
+  quote_today:"আজকের অনুপ্রেরণা",
   welcome_to:"ভুল থেকে শিখিতে স্বাগতম", welcome_sub:"ভুল করলেই থামবেন না — এখানেই প্রতিটি ভুল BCS ও সরকারি চাকরির প্রস্তুতিতে আপনার সবচেয়ে বড় শিক্ষক।",
   hero_badge:"BCS · ব্যাংক · সরকারি চাকরি — সারা বাংলাদেশের প্রার্থীদের জন্য",
   hero_daily:"আজকের ডেইলি চ্যালেঞ্জ",
@@ -759,7 +806,9 @@ bn:{
   footer_about_p:"বাংলাদেশের BCS ও সরকারি চাকরির প্রার্থীদের জন্য তৈরি — যেখানে প্রতিটি ভুলই শেখার শুরু।",
   accuracy_short:"সঠিকের হার",
   footer_contact:"যোগাযোগ", footer_location:"ঢাকা, বাংলাদেশ", footer_subjects:"বিষয়সমূহ",
-  created_by:"তৈরি করেছেন রাকিবুল হাসান", rights:"সর্বস্বত্ব সংরক্ষিত।",
+  founder_kicker:"প্রতিষ্ঠাতা ও পরিচালক", founder_name:"রাকিবুল হাসান",
+  founder_dept:"গণিত বিভাগ, ঢাকা বিশ্ববিদ্যালয়", founder_session:"শিক্ষাবর্ষ ২০২৩–২৪",
+  rights:"সর্বস্বত্ব সংরক্ষিত।",
   privacy:"গোপনীয়তা নীতি", terms:"ব্যবহারের শর্তাবলি", social_soon:"সোশ্যাল মিডিয়া শীঘ্রই আসছে",
   privacy_body:"আপনার অগ্রগতি (ভুলের তালিকা, রিভিশন, স্কোর) মূলত আপনার নিজের ব্রাউজারেই সংরক্ষিত থাকে। অনলাইনে ইমেইল/Gmail লগইন Firebase Authentication দিয়ে হয়; পাসওয়ার্ড আমরা দেখি না বা সংরক্ষণ করি না। অফলাইন লোকাল অ্যাকাউন্টে পাসওয়ার্ডের শুধু সল্টসহ হ্যাশ থাকে। আপনার তথ্য কারও কাছে বিক্রি করা হয় না। Export JSON দিয়ে যেকোনো সময় নিজের তথ্যের ব্যাকআপ নিতে বা মুছে ফেলতে পারবেন।",
   terms_body:"ভুল থেকে শিখি BCS ও সরকারি চাকরির প্রস্তুতির জন্য একটি অনুশীলনী ওয়েবসাইট। সব প্রশ্ন মূল (original) ও পরীক্ষার ধাঁচে লেখা; এগুলো কোনো অফিসিয়াল প্রশ্নপত্র নয়। সার্কুলার অংশের তথ্য নমুনা (SAMPLE) — আবেদনের আগে অবশ্যই অফিসিয়াল সার্কুলার যাচাই করুন। প্রিমিয়াম সুবিধা লঞ্চের সময় চালু হবে; এখন কোনো পেমেন্ট নেওয়া হয় না।",
@@ -934,6 +983,8 @@ en:{
   import_q_fail:"That question file could not be read. Please provide JSON in the correct schema.",
   import_q_help:"Verified question sets can be added as JSON — each question carries subject, chapter, exam, grade, ministry, year, question, options, answer, explanation and source. Imported questions are stored in this browser and included in backups.",
   source_note:"Source / verification", chapter_word:"Chapter", retry_word:"Retry (the wrong question is back)", style_practice:"{exam}-style practice question",
+  splash_loading:"Preparing your dashboard…", splash_skip:"Tap anywhere to skip",
+  quote_today:"Today's inspiration",
   welcome_to:"Welcome to Bhul Theke Shikhi", welcome_sub:"A wrong answer is not the end — here, every mistake becomes your best teacher for BCS and government-job preparation.",
   hero_badge:"BCS · Bank · Government jobs — for aspirants across Bangladesh",
   hero_daily:"Today's Daily Challenge",
@@ -975,7 +1026,9 @@ en:{
   footer_about_p:"Built for BCS and government-job aspirants in Bangladesh — where every mistake is the start of learning.",
   accuracy_short:"accuracy",
   footer_contact:"Contact", footer_location:"Dhaka, Bangladesh", footer_subjects:"Subjects",
-  created_by:"Created by Rakibul Hasan", rights:"All rights reserved.",
+  founder_kicker:"Founder & Director", founder_name:"Rakibul Hasan",
+  founder_dept:"Department of Mathematics, University of Dhaka", founder_session:"Session 2023–24",
+  rights:"All rights reserved.",
   privacy:"Privacy Policy", terms:"Terms of Use", social_soon:"Social media coming soon",
   privacy_body:"Your progress (mistake list, revisions, scores) is stored mainly in your own browser. Online email/Gmail sign-in runs through Firebase Authentication; we never see or store your password. The offline local account keeps only a salted hash of your password. Your data is never sold. You can export a JSON backup or erase your progress at any time.",
   terms_body:"Bhul Theke Shikhi is a practice website for BCS and government-job preparation. All questions are original and written in exam style; they are not official question papers. Circulars shown here are SAMPLE data — always verify the official circular before applying. Premium launches later; no payment is taken now.",
@@ -1645,7 +1698,18 @@ var CIRCULARS = [
   org:{bn:"জেলা প্রশাসন (নমুনা)",en:"District administration (sample)"},
   deadline:"2027-04-15", verifiedOn:null, sourceUrl:null}
 ];
+var DAILY_QUOTES = [
+ {bn:"আজকের একটি ভুল ঠিক করে নিলেই কালকের পরীক্ষায় একটি নম্বর প্রায় নিশ্চিত।",en:"Fix one mistake today, and one mark in tomorrow's exam is almost secured."},
+ {bn:"ভুল করা লজ্জার নয়; একই ভুল বারবার করাই আসল ক্ষতি।",en:"Making a mistake is no shame; repeating the same one is the real loss."},
+ {bn:"প্রতিদিন অল্প অল্প রিভিশনই শেষ মুহূর্তের বড় চাপ কমিয়ে দেয়।",en:"A little revision every day removes the big pressure at the end."},
+ {bn:"যে প্রশ্নে আজ আটকে গেছেন, সেটাই আগামীকালের সবচেয়ে সহজ প্রশ্ন হতে পারে।",en:"The question that stops you today can be tomorrow's easiest one."},
+ {bn:"সাফল্য মানে ভুল না করা নয়, ভুল থেকে দ্রুত শিখে নেওয়া।",en:"Success is not avoiding mistakes; it is learning from them quickly."},
+ {bn:"দুর্বল বিষয়ে আজকের দশ মিনিট, পরীক্ষার হলে অনেক নম্বরের সমান।",en:"Ten minutes on a weak topic today is worth many marks in the exam hall."},
+ {bn:"ধারাবাহিকতাই প্রস্তুতির আসল শক্তি — আজও এক ধাপ এগিয়ে যান।",en:"Consistency is the real strength of preparation — take one more step today."}
+];
 var UPDATES = [
+ {date:"2026-12-31", bn:"স্বাগতম স্ক্রিন এখন ৪–৫ সেকেন্ড থাকে, তারপর সরাসরি মূল ড্যাশবোর্ডে নিয়ে যায়। ড্যাশবোর্ডে প্রতিদিন বদলে যাওয়া ‘আজকের অনুপ্রেরণা’ ও নতুন সাজ যুক্ত হয়েছে; নিয়মিত নতুন ফিচার ও প্রশ্ন যোগ হতে থাকবে।",
+  en:"The welcome screen now stays for 4–5 seconds, then takes you straight to the main dashboard. The dashboard gains a daily-changing inspiration strip and a refreshed look; new features and questions will keep arriving regularly."},
  {date:"2026-12-30", bn:"Firebase দিয়ে ইমেইল ও Gmail/Google লগইন চালু হয়েছে — প্রতিটি অ্যাকাউন্টের অগ্রগতি আলাদাভাবে থাকে, অতিথি প্র্যাকটিসও আলাদা। ওয়েবসাইটের নিজস্ব ডোমেইন Firebase-এ অনুমোদিত না হওয়া পর্যন্ত Gmail লগইন কিছু জায়গায় কাজ নাও করতে পারে; তখন ইমেইল লগইন ব্যবহার করুন। অফলাইনে লোকাল অ্যাকাউন্ট আগের মতোই চলবে।",
   en:"Firebase email and Gmail/Google login are now live — each account keeps its own progress separately, and guest practice stays separate too. Until this website’s own domain is authorized in Firebase, Gmail login may not work everywhere; use email login meanwhile. The offline local account still works as before."},
  {date:"2026-12-30", bn:"১১০টি মূল MCQ যুক্ত হয়েছে — ১০টি বিষয় ও অধ্যায়ে, BCS/ব্যাংক/সরকারি চাকরির সেকশনে ভাগ করে, বাংলা ও English বিস্তারিত ব্যাখ্যাসহ। ব্যাংকটি যাচাইকৃত প্রশ্ন যোগ করে আরও বড় করা হবে।",
@@ -1655,7 +1719,7 @@ var UPDATES = [
  {date:"2026-12-30", bn:"সার্কুলার অংশে নমুনা (SAMPLE) তথ্য ও যোগ্যতা যাচাই যুক্ত হয়েছে; যাচাইকৃত সার্কুলার পরে যোগ হবে।",
   en:"Sample circulars and the eligibility checker added; verified circulars will be added later."}
 ];
-var LAST_UPDATED = "2026-12-30";
+var LAST_UPDATED = "2026-12-31";
 var ADVANCED_PREVIEW = [
  {bn:"উন্নত গণিত: লগারিদম ও সূচক — কঠিন স্তরের প্রশ্ন",en:"Advanced Mathematics: logarithms & indices — hard level"},
  {bn:"সংবিধান: সংশোধনীসমূহ নিয়ে গভীর প্রশ্নব্যাংক",en:"Constitution: deep question bank on the amendments"},
@@ -1997,7 +2061,8 @@ function renderChrome(){
       '<button type="button" id="mobileLogout">'+esc(t("logout"))+'</button>'
     : '<button type="button" data-auth="login">'+esc(t("login"))+'</button>'+
       '<button type="button" data-auth="signup">'+esc(t("signup"))+'</button>');
-  var year = new Date().getFullYear();
+  var year = new Date().getFullYear(); /* copyright year rolls over automatically each 1 January */
+  var pinSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
   var socialIcons = [
     '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>',
     '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/>',
@@ -2020,17 +2085,20 @@ function renderChrome(){
         TOPICS.slice(0,6).map(function(topic){ return '<button type="button" data-foot-topic="'+topic+'">'+esc(topicName(topic))+'</button>'; }).join("")+
         ["bcs","bank","govt"].map(function(e){ return '<button type="button" data-foot-exam="'+e+'">'+esc(examLabel(e))+'</button>'; }).join("")+
       '</div></div>'+
-      '<div><h4>'+esc(t("footer_contact"))+'</h4>'+
-        '<p>📍 '+esc(t("footer_location"))+'</p>'+
-        '<p>'+esc(t("footer_note"))+'</p>'+
-        '<p>'+esc(t("footer_sample"))+'</p>'+
-        '<div class="f-links"><button type="button" data-info="privacy">'+esc(t("privacy"))+'</button>'+
-        '<button type="button" data-info="terms">'+esc(t("terms"))+'</button></div></div>'+
+      '<div><h4>'+esc(t("founder_kicker"))+'</h4>'+
+        '<div class="f-founder"><div class="f-person">'+
+          '<span class="f-avatar" aria-hidden="true">'+(L()==="bn" ? "র" : "R")+'</span>'+
+          '<span class="f-person-name">'+esc(t("founder_name"))+'</span></div>'+
+          '<p>'+esc(t("founder_dept"))+'</p>'+
+          '<p>'+esc(t("founder_session"))+'</p>'+
+          '<p class="f-loc">'+pinSvg+esc(t("footer_location"))+'</p></div></div>'+
     '</div>'+
+    '<div class="f-notes"><p>'+esc(t("footer_note"))+'</p><p>'+esc(t("footer_sample"))+'</p></div>'+
     '<div class="footer-bottom"><span>© '+num(year)+' '+esc(t("name"))+
-      (L()==="bn" ? ' (Bhul Theke Shikhi)' : ' (ভুল থেকে শিখি)')+'. '+esc(t("rights"))+'</span>'+
-      '<span class="spacer"></span><span><strong style="color:#ffd98a">'+esc(t("created_by"))+'</strong></span>'+
-      '<span>'+esc(t("last_updated"))+': '+esc(fmtDate(LAST_UPDATED))+'</span></div>';
+      (L()==="bn" ? ' (Bhul Theke Shikhi)। ' : ' (ভুল থেকে শিখি). ')+esc(t("rights"))+'</span>'+
+      '<span class="f-legal"><button type="button" data-info="privacy">'+esc(t("privacy"))+'</button>'+
+      '<span aria-hidden="true">·</span><button type="button" data-info="terms">'+esc(t("terms"))+'</button>'+
+      '<span aria-hidden="true">·</span><span class="f-updated">'+esc(t("last_updated"))+': '+esc(fmtDate(LAST_UPDATED))+'</span></span></div>';
   document.querySelectorAll("[data-foot-topic]").forEach(function(b){
     b.addEventListener("click",function(){ startSession(b.getAttribute("data-foot-topic")); });
   });
@@ -2149,6 +2217,10 @@ function renderDashboard(){
       '<div><div class="stat-num" data-count="'+value+'" data-suffix="'+(suffix||"")+'">0</div>'+
       '<div class="stat-label">'+esc(label)+'</div></div></div>';
   }
+  var quote = DAILY_QUOTES[Math.floor((startOfDay(new Date()) - startOfDay(new Date(new Date().getFullYear(),0,0))) / 86400000) % DAILY_QUOTES.length];
+  var todayHtml = '<div class="today-strip rv"><div class="today-meta"><span>✦ '+esc(t("quote_today"))+'</span>'+
+    '<span class="today-date">'+esc(fmtDate(new Date()))+'</span></div>'+
+    '<p class="today-quote">'+esc(quote[L()])+'</p></div>';
   var tilesHtml = '<div class="grid grid-4">'+
     tile("target","linear-gradient(135deg,#3b82f6,#1d4ed8)",state.stats.attempted,"",t("stat_attempted"))+
     tile("check","linear-gradient(135deg,#0da678,#065f46)",acc,"%",t("stat_accuracy"))+
@@ -2359,7 +2431,7 @@ function renderDashboard(){
     '<span class="spacer"></span><button class="btn btn-ghost btn-sm" id="resetBtn">'+esc(t("reset_btn"))+'</button></div></div>';
 
   var root = document.getElementById("view-dashboard");
-  root.innerHTML = heroHtml + greetHtml + tilesHtml + extraHtml + midHtml +
+  root.innerHTML = heroHtml + greetHtml + todayHtml + tilesHtml + extraHtml + midHtml +
     featHtml + stepsHtml + subjHtml + examHtml + badgesHtml + historyCaHtml +
     premiumHtml + faqHtml + backupHtml;
 
@@ -3503,7 +3575,7 @@ document.getElementById("importQuestionsFile").addEventListener("change",functio
 buildBank();
 renderChrome();
 showView("dashboard");
-/* welcome intro: rises, then sweeps away; tap to skip; never blocks */
+/* welcome intro: stays 4.5s, then sweeps away to the main dashboard; tap to skip */
 (function(){
   var splash = document.getElementById("welcomeSplash");
   if(!splash) return;
@@ -3521,15 +3593,19 @@ showView("dashboard");
     '<div class="splash-tl"><span class="tl-dot" style="background:var(--coral);border-color:#ffb3b3">✗</span><span class="tl-line"></span>'+
     '<span class="tl-dot">'+num(3)+'</span><span class="tl-line"></span>'+
     '<span class="tl-dot">'+num(7)+'</span><span class="tl-line"></span>'+
-    '<span class="tl-dot" style="background:#12b76a;border-color:#8ff0c0">✓</span></div>';
+    '<span class="tl-dot" style="background:#12b76a;border-color:#8ff0c0">✓</span></div>'+
+    '<div class="splash-progress" aria-hidden="true"><i></i></div>'+
+    '<p class="splash-loading">'+esc(t("splash_loading"))+'</p>'+
+    '<p class="splash-skip">'+esc(t("splash_skip"))+'</p>';
   var gone = false;
   function leave(){
     if(gone) return; gone = true;
+    window.scrollTo(0,0); /* land at the top of the main dashboard */
     splash.classList.add("leaving");
     setTimeout(function(){ if(splash.parentNode) splash.remove(); },700);
   }
   splash.addEventListener("click",leave);
-  setTimeout(leave,1500);
+  setTimeout(leave,4500); /* 4.5s welcome, then the dashboard */
 })();
 
 initFirebaseAuth();
