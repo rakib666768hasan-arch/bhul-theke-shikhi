@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rakib666768hasan-arch.github.io/bhul-theke-shikhi/sitemap.xml
